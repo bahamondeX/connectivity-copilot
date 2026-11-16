@@ -2,6 +2,7 @@
 import hashlib, http.client, ipaddress, json, os, socket, ssl, time, uuid
 from datetime import datetime, timezone
 import boto3
+from http_semantics import classify_http, is_redirect
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
@@ -75,7 +76,7 @@ def probe(host,run_id):
         body=response.read(1048577)
         if len(body)>1048576:raise ValueError("Response too large")
         finished=time.perf_counter()
-        row.update(http_status=response.status,status="ok" if 200<=response.status<400 else "http_error",total_ms=(finished-transfer_start)*1000,end_to_end_ms=(finished-start)*1000)
+        row.update(http_status=response.status,status=classify_http(response.status),total_ms=(finished-transfer_start)*1000,end_to_end_ms=(finished-start)*1000)
         # Backend uses response-header completion, not a wire-level first-byte instrument.
     except (OSError,ValueError,http.client.HTTPException) as exc:
         row.update(status="error",error=type(exc).__name__)
@@ -93,6 +94,8 @@ def literal(v,key):
 
 
 def collect(event,context):
+    if event.get("action")=="analyze":
+        return analyze(event,context)
     from copilot.diagnosis import diagnose
     run=str(event.get("id") or event.get("time") or uuid.uuid4())
     batch=hashlib.sha256(run.encode()).hexdigest()
@@ -105,23 +108,26 @@ def collect(event,context):
     sql="MERGE INTO connectivity_copilot.measurements t USING (VALUES "+vals+") s("+",".join(columns)+") ON t.id=s.id WHEN NOT MATCHED THEN INSERT ("+",".join(columns)+") VALUES ("+",".join("s."+k for k in columns)+")"
     merge,merge_stats=query(sql,hashlib.sha256(("merge-v1"+batch).encode()).hexdigest())
     result=tool({"hours":24},context)
-    report=diagnose(result["items"])
+    report=diagnose([{**row,"status":"ok"} if row.get("status")=="redirect" else row for row in result["items"]])
+    for fact in report["facts"]:
+        fact["redirect_responses"]=sum(is_redirect(row) for row in result["items"] if all(row[k]==fact[k] for k in ("target","vantage","mode")))
     report.update(generated_at=datetime.now(timezone.utc).isoformat(),query_id=result["query_id"],ingestion_query_id=merge,query_statistics=result["statistics"],storage="s3-iceberg-athena",cloud_deployed=True)
     report["limitations"].append("AWS probe post_tls_ttfb_ms measures completion of HTTP response headers; this is not wire-level first-byte timing.")
+    report["limitations"].append("HTTP 3xx is a first-hop redirect response. Redirects are not followed: destination reachability, final page and user flow are not verified, including historical 3xx rows marked ok.")
     put_json("public/measurements.json",result)
     put_json("public/diagnosis.json",report)
-    runtime=os.environ.get("AGENT_RUNTIME_ARN")
-    if runtime:
-        client=boto3.client("bedrock-agentcore",region_name=REGION,config=CONFIG)
-        try:
-            response=client.invoke_agent_runtime(agentRuntimeArn=runtime,runtimeSessionId=str(uuid.uuid4()),payload=json.dumps({"question":"Resume el estado observado y sus limitaciones en español."}).encode())
-            body=response["response"]
-            try:analysis=json.loads(body.read())
-            finally:body.close()
-            put_json("public/agent.json",analysis)
-        except Exception as exc:
-            put_json("public/agent.json",{"status":"error","error_type":type(exc).__name__,"generated_at":datetime.now(timezone.utc).isoformat()})
     return {"rows_in_batch":len(rows),"merge_query_id":merge,"read_query_id":result["query_id"],"batch":batch}
+
+
+def analyze(event,context):
+    runtime="arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl"
+    client=boto3.client("bedrock-agentcore",region_name="us-east-1",config=CONFIG)
+    response=client.invoke_agent_runtime(agentRuntimeArn=runtime,qualifier="DEFAULT",runtimeSessionId=str(uuid.uuid4()),payload=json.dumps({"question":"Resume el estado observado y sus limitaciones en español. Cita la consulta y el intervalo real de evidencia."}).encode())
+    with response["response"] as body:analysis=json.loads(body.read())
+    if analysis.get("status")!="ok" or not analysis.get("evidence_query_id"):
+        raise ValueError("Agent did not return evidence provenance")
+    put_json("public/agent.json",analysis)
+    return {"status":"ok","evidence_query_id":analysis["evidence_query_id"],"sample_count":analysis["sample_count"]}
 
 
 def tool(event,context):

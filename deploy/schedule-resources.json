@@ -1,0 +1,9 @@
+{
+  "schedules": [
+    "connectivity-probes",
+    "connectivity-analysis"
+  ],
+  "state": "DISABLED pending verification",
+  "queue_url": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-failures",
+  "queue_arn": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-failures"
+}

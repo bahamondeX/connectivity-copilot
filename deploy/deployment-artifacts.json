@@ -1,0 +1,17 @@
+{
+  "lambda": {
+    "key": "artifacts/lambda-477bcdfc15cb9064.zip",
+    "sha256": "477bcdfc15cb90640403aa8c78ecf921cc172c379f7cf552afe635dea02abbac",
+    "code_sha256": "R3vN/BXLkGQEA6qMeOz5IcwXLDeffPVSr+Y13qAqu6w="
+  },
+  "api": {
+    "key": "artifacts/api-3a83de46f286c24c.zip",
+    "sha256": "3a83de46f286c24caf52000cea8984e5ac7b0d88ab3fda2c533ff873d1bcece9",
+    "code_sha256": "OoPeRvKGwkyvUgAM6omE5ax7DYirP9osUz/4c9G87Ok="
+  },
+  "agent": {
+    "key": "artifacts/agent-55e27c57fe7fe063.zip",
+    "sha256": "55e27c57fe7fe0638f2fc91d7af95cc580b55566e5d66cb252b3d20366298756",
+    "version": "4"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "connectivity-probes",
+    "state": "ENABLED",
+    "rate": "rate(5 minutes)"
+  },
+  {
+    "name": "connectivity-analysis",
+    "state": "ENABLED",
+    "rate": "rate(15 minutes)"
+  }
+]

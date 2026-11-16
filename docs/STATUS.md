@@ -1,9 +1,9 @@
 # Implementation status
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for live resources, query evidence and blockers.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the deployment task's evidence and source synchronization review.
 
-Working: authorized HTTPS collection, real S3/Iceberg/Athena persistence, FastAPI cached API, local LangGraph deterministic diagnostics and Nuxt dashboard. Local SQLite replay and Parquet export remain available. 25 automated tests passed.
+The supplied deployment bundle reports working scheduled HTTPS collection, S3/Iceberg/Glue/Athena, cached FastAPI results, AgentCore/LangGraph/Bedrock analysis and the custom-domain Nuxt dashboard. The sync task did not repeat live AWS verification.
 
-AgentCore runtime deployed; model invocation unverified. Scheduling, OpenSearch, multi-region probes, large-volume ingestion and DNS publication remain incomplete. Two real cloud observations are not a Big Data benchmark. The Terraform files remain a partial unused scaffold.
+Validation after merge: 39 tests pass (including the original 28), and Nuxt builds. Local replay, Parquet export and original tests are preserved. No AWS mutations or GitHub Actions were introduced by this sync.
 
-No GitHub Actions. No exploit scanning. No private response content persisted.
+OpenSearch, MCP, distributed probes and large-volume ingestion remain outside the deployed scope. The reported 56 observations are not a Big Data benchmark. Terraform remains an unused partial scaffold; deploy/ contains operational update scripts, not full fresh-account IaC.

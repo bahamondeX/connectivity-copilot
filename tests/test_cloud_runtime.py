@@ -6,6 +6,8 @@ import pytest
 @pytest.fixture
 def cloud(monkeypatch):
     monkeypatch.setenv('LAKE_BUCKET','test-bucket')
+    # Deployed ZIP places helper modules next to the handler.
+    monkeypatch.syspath_prepend(str(Path('deploy').resolve()))
     spec=importlib.util.spec_from_file_location('cloud_runtime',Path('deploy/cloud_runtime.py'))
     module=importlib.util.module_from_spec(spec)
     with patch('boto3.client',return_value=Mock()):spec.loader.exec_module(module)

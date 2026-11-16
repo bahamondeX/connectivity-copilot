@@ -1,0 +1,95 @@
+{
+  "description": "Exact deployed first-party entrypoints and helpers, operational scripts, tests and documentation. No credentials, raw observations, dependencies or deployment binaries. Existing repository content remains unchanged outside the included paths.",
+  "files": [
+    {
+      "path": "deploy/agent_runtime.py",
+      "sha256": "26c870edca0951659b2cb7534f7797163b830151d85dccdd4115d3ab1497f239",
+      "bytes": 3490
+    },
+    {
+      "path": "deploy/api_runtime.py",
+      "sha256": "4b0d6fb2d66c1efc5750addae40dd9b319ebf07a923937e990bfc12c0bf9bb3b",
+      "bytes": 870
+    },
+    {
+      "path": "deploy/cloud_runtime.py",
+      "sha256": "6f14500332c3b82050f55236caf1ddee724f8d281bbf0aba7f9de2b001b19344",
+      "bytes": 8256
+    },
+    {
+      "path": "deploy/configure_schedule.py",
+      "sha256": "54bf9d9b986a8fa54dcce88620b4302fb8426876e3aa97c6cd737c2b376ce4b9",
+      "bytes": 5081
+    },
+    {
+      "path": "deploy/deploy_update.py",
+      "sha256": "a9070243ba4e4d165a8e366a67b39418a98c1890c55a23fe593ea0d79c90001c",
+      "bytes": 3373
+    },
+    {
+      "path": "deploy/deployment-artifacts.json",
+      "sha256": "2a04f5e95ca4bff58772b8a42c4d43c7486f3c71ddd225389a5482f8d5ee303f",
+      "bytes": 605
+    },
+    {
+      "path": "deploy/enable_schedules.py",
+      "sha256": "be988abb9b3d46be8b0fdeb8a125041ab403a151e8a1d0e27dd7570c884a20e4",
+      "bytes": 1222
+    },
+    {
+      "path": "deploy/enabled-schedules.json",
+      "sha256": "dd46819838662b6f2eed13548a0882197eda6bee4a6a4edffbfa551dd5c7068b",
+      "bytes": 202
+    },
+    {
+      "path": "deploy/evidence.py",
+      "sha256": "0c5e1db102e829319f17ed49aad0735605518ca3d77551eb3e6640304124660d",
+      "bytes": 2346
+    },
+    {
+      "path": "deploy/freshness.py",
+      "sha256": "0be4611eab257cb9d8b0a3d1a10f7d9fc4a38fd1424ad9b1979bf3d0be795d12",
+      "bytes": 1239
+    },
+    {
+      "path": "deploy/http_semantics.py",
+      "sha256": "31b1bdf188783e0df4ef7cc95b624dbfb1a394c55f78f6b5e1ea10faa1803c5b",
+      "bytes": 412
+    },
+    {
+      "path": "deploy/log-security.json",
+      "sha256": "9043b896c782e039f6ff3ce68aaf28ba2423b5b27affef19eb47d3ceec43f412",
+      "bytes": 213
+    },
+    {
+      "path": "deploy/schedule-resources.json",
+      "sha256": "cf0cd275d8d930f21bdc0aef58034756fcc40a8db61d3d130992913e3f4e7bd8",
+      "bytes": 304
+    },
+    {
+      "path": "deploy/secure_logs.py",
+      "sha256": "2137f52ecd10a97ccfe7949701d73fb2bfc12b2f1e51333b6fb3265d3132b64b",
+      "bytes": 1928
+    },
+    {
+      "path": "deploy/test_evidence.py",
+      "sha256": "93056becdbb930bfd94026fab529ba714201e261038f4d3e08579b5b1572c0b4",
+      "bytes": 2078
+    },
+    {
+      "path": "deploy/test_freshness.py",
+      "sha256": "a46ce2cf9a4bdf177c0660e3e45f40e807893117296074f51847b267884cac81",
+      "bytes": 1262
+    },
+    {
+      "path": "deploy/test_http_semantics.py",
+      "sha256": "d4b28cf3116971aec89480d7d1117e20a35e642dc70e19a1f13fea271edde783",
+      "bytes": 857
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "sha256": "f61e4d33c464a99c63e4ca025041977ec13d248f4863a09555166cf67b996930",
+      "bytes": 8487
+    }
+  ]
+}

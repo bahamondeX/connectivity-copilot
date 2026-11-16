@@ -1,3 +1,5 @@
+> Historical pre-deployment plan: the later deployment bundle reports active 5-minute collection and 15-minute analysis. See docs/DEPLOYMENT.md for the source synchronization record. The seven-day expiry proposed below was not implemented. CORS input remains a reusable exact-origin configuration.
+
 # Existing-resource configuration
 
 `cors.json` is declarative AWS CLI input for the existing project HTTP API, not a new API resource. Preserve both exact origins when importing the API into full IaC. Apply only after checking current API configuration:

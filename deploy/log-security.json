@@ -1,0 +1,5 @@
+{
+  "log_group": "/aws/bedrock-agentcore/runtimes/connectivity_copilot-335t2IFSMl-DEFAULT",
+  "kms_key_arn": "arn:aws:kms:us-east-1:414135856271:key/cd1005a1-9206-4a08-95ca-12ce0f9a15d3",
+  "retention_days": 14
+}
