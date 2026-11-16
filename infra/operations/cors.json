@@ -1,0 +1,9 @@
+{
+  "ApiId": "vlmj7ea8uh",
+  "CorsConfiguration": {
+    "AllowOrigins": ["https://connectivity-copilot.vercel.app", "https://connectivity.oscarbahamonde.com"],
+    "AllowMethods": ["GET", "OPTIONS"],
+    "AllowHeaders": ["content-type"],
+    "MaxAge": 300
+  }
+}

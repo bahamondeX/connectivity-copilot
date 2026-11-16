@@ -41,3 +41,10 @@ AWS read calls repeatedly returned "Authentication for AWS Core was requested an
 For a future 15-minute cadence over 30 days: 2,880 collector runs. Assuming 512 MB and 30 seconds/run, Lambda compute is approximately USD 0.72 before free tier, using USD 0.0000166667/GB-second. Two Athena queries/run at 10 MB billed minimum cost about USD 0.288; at 100 MB/query approximately USD 2.88. Calculated with Python, with decimal MB/TB for the illustrative scan calculation.
 
 Sources checked: https://aws.amazon.com/lambda/pricing/ and https://aws.amazon.com/athena/pricing/ (USD 5/TB scanned). These figures exclude request charges, S3, Glue catalog, CloudWatch, API Gateway, transfer, Vercel, AgentCore and model tokens. They are partial component estimates, not a total quote. Actual durations/scanned bytes, retention and usage must be measured. No schedule is active and no monthly bill has been retrieved.
+
+## Follow-up: model evidence correction
+The agent no longer slices serialized JSON at 45,000 characters. It retains query ID, time window, query limit, source truncation flag and explicit received/included/omitted counts. Summaries cover every returned row, while individual records are selected newest-first within a valid JSON budget. Summaries do not imply complete window coverage when Athena's 500-row limit is reached. Oversized metadata fails closed. The API response includes the same coverage fields.
+
+28 tests pass, including 500-row evidence exceeding the context limit, exact summary calculations, provenance preservation, empty data and metadata-budget failure. This fix is source-only until the existing AgentCore runtime is repackaged and updated; include copilot/agent_evidence.py in that ZIP. No cloud data was changed.
+
+A renewed AWS STS/GetCallerIdentity and ListAgentRuntimeEndpoints read attempt ended in tool runtime replacement without results. No creation was repeated and no new schedule was enabled. SSO remained untouched. Exact CORS origins and the guarded operational continuation are recorded under infra/operations.
