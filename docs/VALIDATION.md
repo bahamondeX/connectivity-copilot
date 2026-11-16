@@ -16,3 +16,7 @@ Tests cover URL allowlist and credential/port/query restrictions, private/mixed 
 IP pinning without redirect/TLS bypass, timeout outcomes, idempotency, Parquet schema/counts,
 replay/live separation, stale evidence, API bounds, fixed Athena query bounds, stable S3 raw keys,
 bounded OpenSearch lexical search and LangChain tool input limits.
+- Integrated HTTP smoke check passed with API + production Nuxt SSR in the same isolated
+  network environment: 8 replay samples, stale labels and independent real RIPE context rendered.
+  Long-running commands have isolated networks here; the test launched both servers together
+  and stopped them afterward. No browser interaction/accessibility audit has been performed.
