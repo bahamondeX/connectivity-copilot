@@ -27,3 +27,17 @@ Actual deployed handlers live in deploy/: cloud_runtime.py, api_runtime.py, agen
 Verify AgentCore endpoint/invocation, narrow tool S3 write policy to Athena results only, add lifecycle retention, idempotent EventBridge scheduling plus failure queue and alarms, and publish measured costs. Stop duplicate writes by retaining stable event IDs. No GitHub Actions.
 
 Pricing has not yet been verified; do not interpret this deployment as a cost quotation. There is no continuously provisioned OpenSearch cluster. AgentCore invocation, Lambda, Athena scanning, S3 storage/requests, logs and API Gateway remain billable usage. Avoid enabling high-frequency collection before measuring actual execution and query scan sizes.
+
+## Final publication verification
+Vercel deployment dpl_7jPBvXHwTLTUH3j13gKSViEtgExB is READY, built from GitHub commit 6f8027ec7698750a8728db4d0b7c3c3b385cd2a5. https://connectivity-copilot.vercel.app returned HTTP 200 and rendered the actual voz target, stale evidence label and pending AgentCore notice. API health and measurements returned HTTP 200. These are HTTP/content checks, not a visual browser audit.
+
+Vercel recommends CNAME connectivity -> 468635ba06c1de69.vercel-dns-017.com. in the existing oscarbahamonde.com DNS zone, alongside the TXT verification above. The custom domain remains unconfigured.
+
+An attempted SSO protection change was denied by automatic review; it was not executed or bypassed. Existing project protection remains unchanged. Despite the configured protection, an unauthenticated HTTP fetch of the production alias returned the application at verification time.
+
+AWS read calls repeatedly returned "Authentication for AWS Core was requested and accepted. Retry this tool call now." after retries. This prevents further reliable cloud verification. The uncertain AgentCore endpoint operation must be inspected before retrying.
+
+## Illustrative cost calculation, not current billing
+For a future 15-minute cadence over 30 days: 2,880 collector runs. Assuming 512 MB and 30 seconds/run, Lambda compute is approximately USD 0.72 before free tier, using USD 0.0000166667/GB-second. Two Athena queries/run at 10 MB billed minimum cost about USD 0.288; at 100 MB/query approximately USD 2.88. Calculated with Python, with decimal MB/TB for the illustrative scan calculation.
+
+Sources checked: https://aws.amazon.com/lambda/pricing/ and https://aws.amazon.com/athena/pricing/ (USD 5/TB scanned). These figures exclude request charges, S3, Glue catalog, CloudWatch, API Gateway, transfer, Vercel, AgentCore and model tokens. They are partial component estimates, not a total quote. Actual durations/scanned bytes, retention and usage must be measured. No schedule is active and no monthly bill has been retrieved.
