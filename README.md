@@ -1,3 +1,5 @@
+> Deployment update: see [live AWS evidence and remaining blockers](docs/DEPLOYMENT.md). Earlier local-first instructions below remain useful for development.
+
 # Connectivity Copilot
 
 A local, verifiable first slice of application connectivity investigation. **Not a deployed
