@@ -73,3 +73,34 @@ def test_api(tmp_path,rows):
         assert len(client.get("/measurements?limit=2").json()["items"])==2
         assert client.get("/diagnosis").json()["facts"][0]["failed"]==2
         assert client.post("/probe",json={"target":"http://localhost"}).status_code==404
+
+
+@pytest.mark.parametrize("http_code", [200, 503])
+def test_end_to_end_includes_dns_and_process_overhead(http_code):
+    timing=dict(http_code=http_code,time_connect=.03,time_appconnect=.07,time_starttransfer=.1,time_total=.2)
+    with patch("copilot.probe.public_addresses",return_value=["8.8.8.8"]), patch("subprocess.run",return_value=SimpleNamespace(returncode=0,stdout=json.dumps(timing))), patch("copilot.probe.time.perf_counter",side_effect=[10.0,10.025,10.250]):
+        row=measure("https://example.org/",["https://example.org/"])
+    assert row["dns_ms"]==25.0
+    assert row["total_ms"]==200.0  # legacy curl transfer semantics preserved
+    assert row["end_to_end_ms"]==250.0  # includes 25ms DNS + 25ms process overhead
+    assert row["status"]==("ok" if http_code==200 else "http_error")
+
+
+def test_timing_migration_does_not_reconstruct_old_values(tmp_path,rows):
+    import pyarrow.parquet as pq
+    current=dict(rows[0],id="current",end_to_end_ms=250.0)
+    report=diagnose(rows+[current])
+    assert report["facts"][0]["end_to_end_samples"]==1
+    assert report["facts"][0]["median_end_to_end_ms"]==250.0
+    assert diagnose(rows)["facts"][0]["median_end_to_end_ms"] is None
+    store=Store(str(tmp_path/"db"))
+    store.put(rows[0]);store.put(current)
+    store.export(tmp_path/"timing.parquet")
+    values=pq.read_table(tmp_path/"timing.parquet")["end_to_end_ms"].to_pylist()
+    assert sorted(v for v in values if v is not None)==[250.0] and values.count(None)==1
+
+
+def test_failed_transfer_has_no_completed_duration():
+    with patch("copilot.probe.public_addresses",return_value=["8.8.8.8"]), patch("subprocess.run",return_value=SimpleNamespace(returncode=28,stdout="")), patch("copilot.probe.time.perf_counter",side_effect=[10.0,10.025,22.025]):
+        row=measure("https://example.org/",["https://example.org/"])
+    assert row["dns_ms"]==25 and row["total_ms"] is None and row["end_to_end_ms"] is None

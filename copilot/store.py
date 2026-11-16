@@ -34,7 +34,7 @@ class Store:
             ("mode",pa.string()),("status",pa.string()),("error",pa.string()),
             ("http_status",pa.int32()),("dns_ms",pa.float64()),("tcp_ms",pa.float64()),
             ("tls_ms",pa.float64()),("post_tls_ttfb_ms",pa.float64()),("total_ms",pa.float64()),
-            ("selected_ip",pa.string())]])
+            ("selected_ip",pa.string()),("end_to_end_ms",pa.float64())]])
         from datetime import datetime
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         count=0

@@ -14,15 +14,20 @@ def assess(state):
     for target,vantage,mode in sorted({(r["target"],r["vantage"],r["mode"]) for r in rows}):
         group=[r for r in rows if (r["target"],r["vantage"],r["mode"])==(target,vantage,mode)]
         durations=[r["total_ms"] for r in group if r.get("total_ms") is not None]
+        complete_durations=[r["end_to_end_ms"] for r in group if r.get("end_to_end_ms") is not None]
         newest=max(r["observed_at"] for r in group)
         age=max(0,(datetime.now(timezone.utc)-datetime.fromisoformat(newest)).total_seconds())
         facts.append(dict(target=target,vantage=vantage,mode=mode,samples=len(group),
             failed=sum(r["status"]!="ok" for r in group),
             median_total_ms=median(durations) if durations else None,
+            median_end_to_end_ms=median(complete_durations) if complete_durations else None,
+            end_to_end_samples=len(complete_durations),
             latest=newest,stale=age>900,evidence_ids=[r["id"] for r in group]))
     return {"report":dict(mode="deterministic_langgraph_no_llm",facts=facts,
         conclusion="Insufficient evidence for root cause attribution.",
         limitations=["One observation point does not represent a country.",
+          "median_total_ms is legacy curl transfer time, excluding the separate DNS lookup.",
+          "median_end_to_end_ms includes DNS and process overhead; missing historical values are not reconstructed.",
           "Post-TLS TTFB includes network and server time; it is not backend-only latency.",
           "No BGP causal attribution, jitter, packet loss or user-experience claim from HTTP alone.",
           "Replay and live samples are grouped separately; rows are a bounded recent window."],

@@ -57,3 +57,18 @@ availability must be checked for the requested period (parent research notes ind
 - https://stat.ripe.net/docs/data-api/api-endpoints/bgp-updates.html
 - https://stat.ripe.net/docs/data-api/api-endpoints/bgplay.html
 Current code uses only prefix-overview; it makes no withdrawal-count or BGP incident claims.
+
+## Timing contract (backward-compatible correction)
+`dns_ms` measures the OS resolver plus validation. Existing `total_ms` remains curl's
+`time_total * 1000`, excluding the separate pre-curl DNS lookup because --resolve pins the IP.
+It is NOT whole-probe elapsed time. `median_total_ms` retains that legacy meaning.
+New `end_to_end_ms` uses the monotonic clock from immediately before DNS resolution through
+curl process completion: DNS, validation, subprocess launch/collection and HTTP transfer.
+It excludes URL authorization, persistence and later JSON parsing. Therefore it can exceed
+`dns_ms + total_ms`; do not interpret that difference as network latency.
+Failures keep completed-duration metrics null; status/error records the failed observation.
+HTTP 4xx/5xx responses with a completed curl transfer retain timings and status=http_error.
+New `median_end_to_end_ms` and `end_to_end_samples` use only measured non-null values.
+Historical records without this field remain null (no reconstructed or mixed legacy totals).
+Parquet gains a nullable double; existing AWS deployments would require the additive SQL
+migration, staging schema update and view replacement. No deployment currently exists.

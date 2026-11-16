@@ -31,7 +31,7 @@ def measure(url, allowed, vantage="local-unknown", run_id=None):
     row = dict(id=run_id or str(uuid.uuid4()), target=url, observed_at=datetime.now(timezone.utc).isoformat(),
                source="synthetic_https", mode="live", vantage=vantage, status="incomplete", error=None,
                http_status=None, dns_ms=None, tcp_ms=None, tls_ms=None, post_tls_ttfb_ms=None,
-               total_ms=None, addresses=[], selected_ip=None)
+               total_ms=None, end_to_end_ms=None, addresses=[], selected_ip=None)
     try:
         start = time.perf_counter()
         addresses = public_addresses(host)
@@ -47,6 +47,7 @@ def measure(url, allowed, vantage="local-unknown", run_id=None):
             "--connect-timeout", "5", "--max-filesize", "1048576", "--output", "/dev/null",
             "--user-agent", "ConnectivityCopilot/0.1", "--write-out", "%{json}", url],
             capture_output=True, text=True, timeout=15, check=False)
+        elapsed_ms = (time.perf_counter() - start) * 1000
         if result.returncode:
             row["status"] = "error"
             row["error"] = f"curl_exit_{result.returncode}"
@@ -56,7 +57,10 @@ def measure(url, allowed, vantage="local-unknown", run_id=None):
             tcp_ms=round(float(timing["time_connect"])*1000, 3),
             tls_ms=round((timing["time_appconnect"]-timing["time_connect"])*1000, 3),
             post_tls_ttfb_ms=round((timing["time_starttransfer"]-timing["time_appconnect"])*1000, 3),
+            # Legacy field: curl transfer only; --resolve excludes the prior DNS lookup.
             total_ms=round(timing["time_total"]*1000, 3),
+            # Wall clock from before DNS through curl completion, including process overhead.
+            end_to_end_ms=round(elapsed_ms, 3),
             status="ok" if 200 <= int(timing["http_code"]) < 400 else "http_error")
     except (OSError, ValueError, subprocess.SubprocessError, KeyError) as exc:
         row.update(status="error", error=type(exc).__name__)
