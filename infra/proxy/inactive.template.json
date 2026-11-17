@@ -1,0 +1,1836 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Additive inactive Cauce release; existing resources referenced only",
+  "Resources": {
+    "ProxyDeadLetterQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": "connectivity-copilot-proxy-dlq",
+        "SqsManagedSseEnabled": true,
+        "MessageRetentionPeriod": 1209600
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyJobsQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": "connectivity-copilot-proxy-jobs",
+        "SqsManagedSseEnabled": true,
+        "VisibilityTimeout": 5400,
+        "MessageRetentionPeriod": 345600,
+        "RedrivePolicy": {
+          "deadLetterTargetArn": {
+            "Fn::GetAtt": [
+              "ProxyDeadLetterQueue",
+              "Arn"
+            ]
+          },
+          "maxReceiveCount": 5
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyEventsTable": {
+      "Type": "AWS::Glue::Table",
+      "Properties": {
+        "CatalogId": "414135856271",
+        "DatabaseName": "connectivity_copilot",
+        "Name": "proxy_events",
+        "OpenTableFormatInput": {
+          "IcebergInput": {
+            "MetadataOperation": "CREATE",
+            "Version": "2",
+            "IcebergTableInput": {
+              "Location": "s3://connectivity-copilot-414135856271-us-east-1/warehouse/proxy_events/",
+              "Schema": {
+                "Type": "struct",
+                "SchemaId": 0,
+                "Fields": [
+                  {
+                    "Id": 1,
+                    "Name": "id",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 2,
+                    "Name": "event_id",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 3,
+                    "Name": "instance_id",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 4,
+                    "Name": "request_id",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 5,
+                    "Name": "user_id",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 6,
+                    "Name": "namespace_id",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 7,
+                    "Name": "host_id",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 8,
+                    "Name": "scope",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 9,
+                    "Name": "schema_version",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 10,
+                    "Name": "route_id",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 11,
+                    "Name": "upstream_id",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 12,
+                    "Name": "traceparent",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 13,
+                    "Name": "method",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 14,
+                    "Name": "protocol",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 15,
+                    "Name": "outcome",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 16,
+                    "Name": "connection_ref",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 17,
+                    "Name": "error_direction",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 18,
+                    "Name": "error_category",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 19,
+                    "Name": "error_phase",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 20,
+                    "Name": "reason",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 21,
+                    "Name": "payload_hash",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 22,
+                    "Name": "observed_at",
+                    "Required": false,
+                    "Type": "timestamp"
+                  },
+                  {
+                    "Id": 23,
+                    "Name": "observed_at_text",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 24,
+                    "Name": "config_version",
+                    "Required": false,
+                    "Type": "long"
+                  },
+                  {
+                    "Id": 25,
+                    "Name": "http_status",
+                    "Required": false,
+                    "Type": "int"
+                  },
+                  {
+                    "Id": 26,
+                    "Name": "duration_ms",
+                    "Required": false,
+                    "Type": "double"
+                  },
+                  {
+                    "Id": 27,
+                    "Name": "request_bytes",
+                    "Required": false,
+                    "Type": "long"
+                  },
+                  {
+                    "Id": 28,
+                    "Name": "response_bytes",
+                    "Required": false,
+                    "Type": "long"
+                  },
+                  {
+                    "Id": 29,
+                    "Name": "backpressure_observations",
+                    "Required": false,
+                    "Type": "long"
+                  },
+                  {
+                    "Id": 30,
+                    "Name": "redacted_field_count",
+                    "Required": false,
+                    "Type": "int"
+                  },
+                  {
+                    "Id": 31,
+                    "Name": "reused",
+                    "Required": false,
+                    "Type": "boolean"
+                  },
+                  {
+                    "Id": 32,
+                    "Name": "pool_wait_ms",
+                    "Required": false,
+                    "Type": "double"
+                  },
+                  {
+                    "Id": 33,
+                    "Name": "connect_gate_ms",
+                    "Required": false,
+                    "Type": "double"
+                  },
+                  {
+                    "Id": 34,
+                    "Name": "dns_ms",
+                    "Required": false,
+                    "Type": "double"
+                  },
+                  {
+                    "Id": 35,
+                    "Name": "tcp_ms",
+                    "Required": false,
+                    "Type": "double"
+                  },
+                  {
+                    "Id": 36,
+                    "Name": "tls_ms",
+                    "Required": false,
+                    "Type": "double"
+                  },
+                  {
+                    "Id": 37,
+                    "Name": "headers_ms",
+                    "Required": false,
+                    "Type": "double"
+                  },
+                  {
+                    "Id": 38,
+                    "Name": "transfer_ms",
+                    "Required": false,
+                    "Type": "double"
+                  },
+                  {
+                    "Id": 39,
+                    "Name": "pool_wait_state",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 40,
+                    "Name": "connect_gate_state",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 41,
+                    "Name": "dns_state",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 42,
+                    "Name": "tcp_state",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 43,
+                    "Name": "tls_state",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 44,
+                    "Name": "headers_state",
+                    "Required": false,
+                    "Type": "string"
+                  },
+                  {
+                    "Id": 45,
+                    "Name": "transfer_state",
+                    "Required": false,
+                    "Type": "string"
+                  }
+                ]
+              },
+              "PartitionSpec": {
+                "SpecId": 0,
+                "Fields": [
+                  {
+                    "FieldId": 1000,
+                    "SourceId": 22,
+                    "Name": "observed_at_day",
+                    "Transform": "day"
+                  },
+                  {
+                    "FieldId": 1001,
+                    "SourceId": 5,
+                    "Name": "user_id",
+                    "Transform": "identity"
+                  },
+                  {
+                    "FieldId": 1002,
+                    "SourceId": 6,
+                    "Name": "namespace_id",
+                    "Transform": "identity"
+                  }
+                ]
+              },
+              "Properties": {
+                "write.format.default": "parquet",
+                "write.parquet.compression-codec": "zstd"
+              }
+            }
+          }
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyIngestBoundary": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "ManagedPolicyName": "connectivity-copilot-proxy-ingest-boundary",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:GetItem",
+                "dynamodb:ConditionCheckItem"
+              ],
+              "Resource": [
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-users",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-hosts",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:PutItem",
+                "dynamodb:UpdateItem",
+                "dynamodb:DeleteItem",
+                "dynamodb:Query"
+              ],
+              "Resource": "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-proxy-ingest:*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion"
+              ],
+              "Resource": [
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/proxy-raw/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject"
+              ],
+              "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/proxy-raw/*"
+            }
+          ]
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyIngestRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "connectivity-copilot-proxy-ingest",
+        "PermissionsBoundary": {
+          "Ref": "ProxyIngestBoundary"
+        },
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "AutopilotGenerated",
+            "PolicyDocument": {
+              "Id": "IamPolicyAutopilot",
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "athena:GetQueryExecution",
+                    "athena:GetQueryResults",
+                    "athena:StartQueryExecution",
+                    "athena:StopQueryExecution"
+                  ],
+                  "Resource": [
+                    "arn:aws:athena:us-east-1:414135856271:workgroup/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:ConditionCheckItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:Query",
+                    "dynamodb:ReadDataForReplication",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:WriteDataForReplication"
+                  ],
+                  "Resource": [
+                    "arn:aws:dynamodb:us-east-1:414135856271:table/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kms:Decrypt"
+                  ],
+                  "Resource": [
+                    "arn:aws:kms:us-east-1:414135856271:key/*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "kms:ViaService": [
+                        "dynamodb.us-east-1.amazonaws.com",
+                        "s3.us-east-1.amazonaws.com"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kms:GenerateDataKey"
+                  ],
+                  "Resource": [
+                    "arn:aws:kms:us-east-1:414135856271:key/*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "kms:ViaService": [
+                        "s3.us-east-1.amazonaws.com",
+                        "sqs.us-east-1.amazonaws.com"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:BypassGovernanceRetention",
+                    "s3:DeleteObject",
+                    "s3:DeleteObjectVersion",
+                    "s3:GetObject",
+                    "s3:GetObjectLegalHold",
+                    "s3:GetObjectRetention",
+                    "s3:GetObjectTagging",
+                    "s3:GetObjectVersion",
+                    "s3:PutObject",
+                    "s3:PutObjectAcl",
+                    "s3:PutObjectLegalHold",
+                    "s3:PutObjectRetention",
+                    "s3:PutObjectTagging"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*/*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*/object/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:ListBucketVersions"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3-object-lambda:GetObject",
+                    "s3-object-lambda:PutObject"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*/*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*/object/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:SendMessage"
+                  ],
+                  "Resource": [
+                    "arn:aws:sqs:us-east-1:414135856271:*"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "PolicyName": "SqlAndPlatformDependencies",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-proxy-ingest:*"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyIngestLog": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/connectivity-copilot-proxy-ingest",
+        "RetentionInDays": 14
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyIngestFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "connectivity-copilot-proxy-ingest",
+        "Runtime": "python3.12",
+        "Handler": "proxy_runtime.ingest_handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "ProxyIngestRole",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+          "S3Key": "artifacts/phase2/lambda-0000000000000000000000000000000000000000000000000000000000000000.zip",
+          "S3ObjectVersion": "REPLACE_WITH_VERIFIED_VERSION_ID"
+        },
+        "Timeout": 29,
+        "MemorySize": 512,
+        "ReservedConcurrentExecutions": 0,
+        "Environment": {
+          "Variables": {
+            "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+            "PROXY_WORKER_TIMEOUT_SECONDS": "900",
+            "PROXY_MANAGEMENT_ENABLED": "0"
+          }
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "DependsOn": [
+        "ProxyIngestLog"
+      ]
+    },
+    "ProxyDispatcherBoundary": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "ManagedPolicyName": "connectivity-copilot-proxy-dispatcher-boundary",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:GetItem",
+                "dynamodb:ConditionCheckItem"
+              ],
+              "Resource": [
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-users",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-hosts",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:PutItem",
+                "dynamodb:UpdateItem",
+                "dynamodb:DeleteItem",
+                "dynamodb:Query"
+              ],
+              "Resource": "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-proxy-dispatcher:*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:Query"
+              ],
+              "Resource": "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control/index/PendingJobs"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sqs:SendMessage"
+              ],
+              "Resource": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-proxy-jobs"
+            }
+          ]
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyDispatcherRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "connectivity-copilot-proxy-dispatcher",
+        "PermissionsBoundary": {
+          "Ref": "ProxyDispatcherBoundary"
+        },
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "AutopilotGenerated",
+            "PolicyDocument": {
+              "Id": "IamPolicyAutopilot",
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "athena:GetQueryExecution",
+                    "athena:GetQueryResults",
+                    "athena:StartQueryExecution",
+                    "athena:StopQueryExecution"
+                  ],
+                  "Resource": [
+                    "arn:aws:athena:us-east-1:414135856271:workgroup/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:ConditionCheckItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:Query",
+                    "dynamodb:ReadDataForReplication",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:WriteDataForReplication"
+                  ],
+                  "Resource": [
+                    "arn:aws:dynamodb:us-east-1:414135856271:table/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kms:Decrypt"
+                  ],
+                  "Resource": [
+                    "arn:aws:kms:us-east-1:414135856271:key/*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "kms:ViaService": [
+                        "dynamodb.us-east-1.amazonaws.com",
+                        "s3.us-east-1.amazonaws.com"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kms:GenerateDataKey"
+                  ],
+                  "Resource": [
+                    "arn:aws:kms:us-east-1:414135856271:key/*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "kms:ViaService": [
+                        "s3.us-east-1.amazonaws.com",
+                        "sqs.us-east-1.amazonaws.com"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:BypassGovernanceRetention",
+                    "s3:DeleteObject",
+                    "s3:DeleteObjectVersion",
+                    "s3:GetObject",
+                    "s3:GetObjectLegalHold",
+                    "s3:GetObjectRetention",
+                    "s3:GetObjectTagging",
+                    "s3:GetObjectVersion",
+                    "s3:PutObject",
+                    "s3:PutObjectAcl",
+                    "s3:PutObjectLegalHold",
+                    "s3:PutObjectRetention",
+                    "s3:PutObjectTagging"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*/*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*/object/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:ListBucketVersions"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3-object-lambda:GetObject",
+                    "s3-object-lambda:PutObject"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*/*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*/object/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:SendMessage"
+                  ],
+                  "Resource": [
+                    "arn:aws:sqs:us-east-1:414135856271:*"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "PolicyName": "SqlAndPlatformDependencies",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-proxy-dispatcher:*"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyDispatcherLog": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/connectivity-copilot-proxy-dispatcher",
+        "RetentionInDays": 14
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyDispatcherFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "connectivity-copilot-proxy-dispatcher",
+        "Runtime": "python3.12",
+        "Handler": "proxy_runtime.dispatcher_handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "ProxyDispatcherRole",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+          "S3Key": "artifacts/phase2/lambda-0000000000000000000000000000000000000000000000000000000000000000.zip",
+          "S3ObjectVersion": "REPLACE_WITH_VERIFIED_VERSION_ID"
+        },
+        "Timeout": 29,
+        "MemorySize": 512,
+        "ReservedConcurrentExecutions": 0,
+        "Environment": {
+          "Variables": {
+            "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+            "PROXY_WORKER_TIMEOUT_SECONDS": "900",
+            "PROXY_MANAGEMENT_ENABLED": "0",
+            "PROXY_JOBS_QUEUE_URL": {
+              "Ref": "ProxyJobsQueue"
+            }
+          }
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "DependsOn": [
+        "ProxyDispatcherLog"
+      ]
+    },
+    "ProxyConsumerBoundary": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "ManagedPolicyName": "connectivity-copilot-proxy-consumer-boundary",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:GetItem",
+                "dynamodb:ConditionCheckItem"
+              ],
+              "Resource": [
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-users",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-hosts",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:PutItem",
+                "dynamodb:UpdateItem",
+                "dynamodb:DeleteItem",
+                "dynamodb:Query"
+              ],
+              "Resource": "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-proxy-consumer:*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion"
+              ],
+              "Resource": [
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/proxy-raw/*",
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/proxy-evidence/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:PutObject"
+              ],
+              "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/proxy-evidence/*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetDatabase",
+                "glue:GetTable",
+                "glue:GetPartitions",
+                "glue:UpdateTable"
+              ],
+              "Resource": [
+                "arn:aws:glue:us-east-1:414135856271:catalog",
+                "arn:aws:glue:us-east-1:414135856271:database/connectivity_copilot",
+                "arn:aws:glue:us-east-1:414135856271:table/connectivity_copilot/proxy_events"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket"
+              ],
+              "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1",
+              "Condition": {
+                "StringLike": {
+                  "s3:prefix": [
+                    "warehouse/proxy_events",
+                    "warehouse/proxy_events/*",
+                    "athena-results",
+                    "athena-results/*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject",
+                "s3:AbortMultipartUpload"
+              ],
+              "Resource": [
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/warehouse/proxy_events/*",
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/athena-results/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "athena:StartQueryExecution",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:StopQueryExecution"
+              ],
+              "Resource": "arn:aws:athena:us-east-1:414135856271:workgroup/connectivity-copilot"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sqs:ReceiveMessage",
+                "sqs:DeleteMessage",
+                "sqs:GetQueueAttributes"
+              ],
+              "Resource": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-proxy-jobs"
+            }
+          ]
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyConsumerRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "connectivity-copilot-proxy-consumer",
+        "PermissionsBoundary": {
+          "Ref": "ProxyConsumerBoundary"
+        },
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "AutopilotGenerated",
+            "PolicyDocument": {
+              "Id": "IamPolicyAutopilot",
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "athena:GetQueryExecution",
+                    "athena:GetQueryResults",
+                    "athena:StartQueryExecution",
+                    "athena:StopQueryExecution"
+                  ],
+                  "Resource": [
+                    "arn:aws:athena:us-east-1:414135856271:workgroup/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:ConditionCheckItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:Query",
+                    "dynamodb:ReadDataForReplication",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:WriteDataForReplication"
+                  ],
+                  "Resource": [
+                    "arn:aws:dynamodb:us-east-1:414135856271:table/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kms:Decrypt"
+                  ],
+                  "Resource": [
+                    "arn:aws:kms:us-east-1:414135856271:key/*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "kms:ViaService": [
+                        "dynamodb.us-east-1.amazonaws.com",
+                        "s3.us-east-1.amazonaws.com"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kms:GenerateDataKey"
+                  ],
+                  "Resource": [
+                    "arn:aws:kms:us-east-1:414135856271:key/*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "kms:ViaService": [
+                        "s3.us-east-1.amazonaws.com",
+                        "sqs.us-east-1.amazonaws.com"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:BypassGovernanceRetention",
+                    "s3:DeleteObject",
+                    "s3:DeleteObjectVersion",
+                    "s3:GetObject",
+                    "s3:GetObjectLegalHold",
+                    "s3:GetObjectRetention",
+                    "s3:GetObjectTagging",
+                    "s3:GetObjectVersion",
+                    "s3:PutObject",
+                    "s3:PutObjectAcl",
+                    "s3:PutObjectLegalHold",
+                    "s3:PutObjectRetention",
+                    "s3:PutObjectTagging"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*/*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*/object/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:ListBucketVersions"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3-object-lambda:GetObject",
+                    "s3-object-lambda:PutObject"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*/*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*/object/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:SendMessage"
+                  ],
+                  "Resource": [
+                    "arn:aws:sqs:us-east-1:414135856271:*"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "PolicyName": "SqlAndPlatformDependencies",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "glue:GetDatabase",
+                    "glue:GetTable",
+                    "glue:GetPartitions",
+                    "glue:UpdateTable"
+                  ],
+                  "Resource": [
+                    "arn:aws:glue:us-east-1:414135856271:catalog",
+                    "arn:aws:glue:us-east-1:414135856271:database/connectivity_copilot",
+                    "arn:aws:glue:us-east-1:414135856271:table/connectivity_copilot/proxy_events"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetBucketLocation"
+                  ],
+                  "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:ListBucket"
+                  ],
+                  "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1",
+                  "Condition": {
+                    "StringLike": {
+                      "s3:prefix": [
+                        "warehouse/proxy_events",
+                        "warehouse/proxy_events/*",
+                        "athena-results",
+                        "athena-results/*"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject",
+                    "s3:DeleteObject",
+                    "s3:AbortMultipartUpload"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/warehouse/proxy_events/*",
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/athena-results/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:ReceiveMessage",
+                    "sqs:DeleteMessage",
+                    "sqs:GetQueueAttributes"
+                  ],
+                  "Resource": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-proxy-jobs"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-proxy-consumer:*"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyConsumerLog": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/connectivity-copilot-proxy-consumer",
+        "RetentionInDays": 14
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyConsumerFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "connectivity-copilot-proxy-consumer",
+        "Runtime": "python3.12",
+        "Handler": "proxy_runtime.consumer_handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "ProxyConsumerRole",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+          "S3Key": "artifacts/phase2/lambda-0000000000000000000000000000000000000000000000000000000000000000.zip",
+          "S3ObjectVersion": "REPLACE_WITH_VERIFIED_VERSION_ID"
+        },
+        "Timeout": 900,
+        "MemorySize": 512,
+        "ReservedConcurrentExecutions": 0,
+        "Environment": {
+          "Variables": {
+            "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+            "PROXY_WORKER_TIMEOUT_SECONDS": "900",
+            "PROXY_MANAGEMENT_ENABLED": "0"
+          }
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "DependsOn": [
+        "ProxyConsumerLog"
+      ]
+    },
+    "ProxyPurgeBoundary": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "ManagedPolicyName": "connectivity-copilot-proxy-purge-boundary",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:GetItem",
+                "dynamodb:ConditionCheckItem"
+              ],
+              "Resource": [
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-users",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-hosts",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:PutItem",
+                "dynamodb:UpdateItem",
+                "dynamodb:DeleteItem",
+                "dynamodb:Query"
+              ],
+              "Resource": "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-proxy-purge:*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:Query"
+              ],
+              "Resource": "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control/index/PendingJobs"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion"
+              ],
+              "Resource": [
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/proxy-raw/*",
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/proxy-evidence/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetDatabase",
+                "glue:GetTable",
+                "glue:GetPartitions",
+                "glue:UpdateTable"
+              ],
+              "Resource": [
+                "arn:aws:glue:us-east-1:414135856271:catalog",
+                "arn:aws:glue:us-east-1:414135856271:database/connectivity_copilot",
+                "arn:aws:glue:us-east-1:414135856271:table/connectivity_copilot/proxy_events"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket"
+              ],
+              "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1",
+              "Condition": {
+                "StringLike": {
+                  "s3:prefix": [
+                    "warehouse/proxy_events",
+                    "warehouse/proxy_events/*",
+                    "athena-results",
+                    "athena-results/*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject",
+                "s3:AbortMultipartUpload"
+              ],
+              "Resource": [
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/warehouse/proxy_events/*",
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/athena-results/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "athena:StartQueryExecution",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:StopQueryExecution"
+              ],
+              "Resource": "arn:aws:athena:us-east-1:414135856271:workgroup/connectivity-copilot"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucketVersions"
+              ],
+              "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1",
+              "Condition": {
+                "StringLike": {
+                  "s3:prefix": [
+                    "proxy-raw/*",
+                    "proxy-evidence/*"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion"
+              ],
+              "Resource": [
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/proxy-raw/*",
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/proxy-evidence/*"
+              ]
+            }
+          ]
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyPurgeRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "connectivity-copilot-proxy-purge",
+        "PermissionsBoundary": {
+          "Ref": "ProxyPurgeBoundary"
+        },
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "AutopilotGenerated",
+            "PolicyDocument": {
+              "Id": "IamPolicyAutopilot",
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "athena:GetQueryExecution",
+                    "athena:GetQueryResults",
+                    "athena:StartQueryExecution",
+                    "athena:StopQueryExecution"
+                  ],
+                  "Resource": [
+                    "arn:aws:athena:us-east-1:414135856271:workgroup/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:ConditionCheckItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem",
+                    "dynamodb:Query",
+                    "dynamodb:ReadDataForReplication",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:WriteDataForReplication"
+                  ],
+                  "Resource": [
+                    "arn:aws:dynamodb:us-east-1:414135856271:table/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kms:Decrypt"
+                  ],
+                  "Resource": [
+                    "arn:aws:kms:us-east-1:414135856271:key/*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "kms:ViaService": [
+                        "dynamodb.us-east-1.amazonaws.com",
+                        "s3.us-east-1.amazonaws.com"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "kms:GenerateDataKey"
+                  ],
+                  "Resource": [
+                    "arn:aws:kms:us-east-1:414135856271:key/*"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "kms:ViaService": [
+                        "s3.us-east-1.amazonaws.com",
+                        "sqs.us-east-1.amazonaws.com"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:BypassGovernanceRetention",
+                    "s3:DeleteObject",
+                    "s3:DeleteObjectVersion",
+                    "s3:GetObject",
+                    "s3:GetObjectLegalHold",
+                    "s3:GetObjectRetention",
+                    "s3:GetObjectTagging",
+                    "s3:GetObjectVersion",
+                    "s3:PutObject",
+                    "s3:PutObjectAcl",
+                    "s3:PutObjectLegalHold",
+                    "s3:PutObjectRetention",
+                    "s3:PutObjectTagging"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*/*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*/object/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:ListBucketVersions"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3-object-lambda:GetObject",
+                    "s3-object-lambda:PutObject"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::*/*",
+                    "arn:aws:s3:us-east-1:414135856271:accesspoint/*/object/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:SendMessage"
+                  ],
+                  "Resource": [
+                    "arn:aws:sqs:us-east-1:414135856271:*"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "PolicyName": "SqlAndPlatformDependencies",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "glue:GetDatabase",
+                    "glue:GetTable",
+                    "glue:GetPartitions",
+                    "glue:UpdateTable"
+                  ],
+                  "Resource": [
+                    "arn:aws:glue:us-east-1:414135856271:catalog",
+                    "arn:aws:glue:us-east-1:414135856271:database/connectivity_copilot",
+                    "arn:aws:glue:us-east-1:414135856271:table/connectivity_copilot/proxy_events"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetBucketLocation"
+                  ],
+                  "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:ListBucket"
+                  ],
+                  "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1",
+                  "Condition": {
+                    "StringLike": {
+                      "s3:prefix": [
+                        "warehouse/proxy_events",
+                        "warehouse/proxy_events/*",
+                        "athena-results",
+                        "athena-results/*"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject",
+                    "s3:DeleteObject",
+                    "s3:AbortMultipartUpload"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/warehouse/proxy_events/*",
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/athena-results/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-proxy-purge:*"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyPurgeLog": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/connectivity-copilot-proxy-purge",
+        "RetentionInDays": 14
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyPurgeFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "connectivity-copilot-proxy-purge",
+        "Runtime": "python3.12",
+        "Handler": "proxy_runtime.purge_handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "ProxyPurgeRole",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+          "S3Key": "artifacts/phase2/lambda-0000000000000000000000000000000000000000000000000000000000000000.zip",
+          "S3ObjectVersion": "REPLACE_WITH_VERIFIED_VERSION_ID"
+        },
+        "Timeout": 900,
+        "MemorySize": 512,
+        "ReservedConcurrentExecutions": 0,
+        "Environment": {
+          "Variables": {
+            "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+            "PROXY_WORKER_TIMEOUT_SECONDS": "900",
+            "PROXY_MANAGEMENT_ENABLED": "0"
+          }
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "DependsOn": [
+        "ProxyPurgeLog"
+      ]
+    },
+    "ProxyConsumerMapping": {
+      "Type": "AWS::Lambda::EventSourceMapping",
+      "Properties": {
+        "EventSourceArn": {
+          "Fn::GetAtt": [
+            "ProxyJobsQueue",
+            "Arn"
+          ]
+        },
+        "FunctionName": {
+          "Ref": "ProxyConsumerFunction"
+        },
+        "Enabled": false,
+        "BatchSize": 1,
+        "FunctionResponseTypes": [
+          "ReportBatchItemFailures"
+        ]
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyDispatcherSchedule": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": "connectivity-copilot-proxy-dispatcher",
+        "ScheduleExpression": "rate(1 minute)",
+        "State": "DISABLED",
+        "Targets": [
+          {
+            "Id": "dispatcher",
+            "Arn": {
+              "Fn::GetAtt": [
+                "ProxyDispatcherFunction",
+                "Arn"
+              ]
+            },
+            "RetryPolicy": {
+              "MaximumRetryAttempts": 2,
+              "MaximumEventAgeInSeconds": 300
+            }
+          }
+        ]
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyDispatcherPermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceAccount": "414135856271",
+        "SourceArn": {
+          "Fn::GetAtt": [
+            "ProxyDispatcherSchedule",
+            "Arn"
+          ]
+        },
+        "FunctionName": {
+          "Ref": "ProxyDispatcherFunction"
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyPurgeSchedule": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": "connectivity-copilot-proxy-purge",
+        "ScheduleExpression": "rate(1 minute)",
+        "State": "DISABLED",
+        "Targets": [
+          {
+            "Id": "purge",
+            "Arn": {
+              "Fn::GetAtt": [
+                "ProxyPurgeFunction",
+                "Arn"
+              ]
+            },
+            "RetryPolicy": {
+              "MaximumRetryAttempts": 2,
+              "MaximumEventAgeInSeconds": 300
+            }
+          }
+        ]
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyPurgePermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceAccount": "414135856271",
+        "SourceArn": {
+          "Fn::GetAtt": [
+            "ProxyPurgeSchedule",
+            "Arn"
+          ]
+        },
+        "FunctionName": {
+          "Ref": "ProxyPurgeFunction"
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyIngressIntegration": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": "vlmj7ea8uh",
+        "IntegrationType": "AWS_PROXY",
+        "PayloadFormatVersion": "2.0",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "ProxyIngestFunction",
+            "Arn"
+          ]
+        },
+        "TimeoutInMillis": 29000
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "ProxyIngressPermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceAccount": "414135856271",
+        "SourceArn": "arn:aws:execute-api:us-east-1:414135856271:vlmj7ea8uh/*/POST/v1/ingest/*",
+        "FunctionName": {
+          "Ref": "ProxyIngestFunction"
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    }
+  }
+}

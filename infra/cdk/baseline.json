@@ -1,0 +1,428 @@
+{
+  "resources": {
+    "CollectorRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "connectivity-copilot-collector",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Path": "/",
+        "MaxSessionDuration": 3600,
+        "Policies": [
+          {
+            "PolicyName": "ProjectResources",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-collector:*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetBucketLocation",
+                    "s3:ListBucket"
+                  ],
+                  "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject",
+                    "s3:DeleteObject"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/athena-results/*",
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/warehouse/*",
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/raw/*",
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/public/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "athena:StartQueryExecution",
+                    "athena:GetQueryExecution",
+                    "athena:GetQueryResults",
+                    "athena:StopQueryExecution"
+                  ],
+                  "Resource": "arn:aws:athena:us-east-1:414135856271:workgroup/connectivity-copilot"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "glue:GetDatabase",
+                    "glue:GetTable",
+                    "glue:GetPartitions",
+                    "glue:UpdateTable"
+                  ],
+                  "Resource": [
+                    "arn:aws:glue:us-east-1:414135856271:catalog",
+                    "arn:aws:glue:us-east-1:414135856271:database/connectivity_copilot",
+                    "arn:aws:glue:us-east-1:414135856271:table/connectivity_copilot/*"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "PolicyName": "ScheduledAnalysis",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "bedrock-agentcore:InvokeAgentRuntime"
+                  ],
+                  "Resource": [
+                    "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+                    "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl/runtime-endpoint/DEFAULT"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:SendMessage"
+                  ],
+                  "Resource": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-failures"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "CollectorFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "connectivity-copilot-collector",
+        "Code": {
+          "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+          "S3Key": "artifacts/lambda-477bcdfc15cb9064.zip"
+        },
+        "Handler": "cloud_runtime.collect",
+        "Role": "arn:aws:iam::414135856271:role/connectivity-copilot-collector",
+        "Runtime": "python3.12",
+        "MemorySize": 512,
+        "Timeout": 180,
+        "Architectures": [
+          "x86_64"
+        ],
+        "Environment": {
+          "Variables": {
+            "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1"
+          }
+        },
+        "ReservedConcurrentExecutions": 1
+      }
+    },
+    "ToolRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "connectivity-copilot-tool",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Path": "/",
+        "MaxSessionDuration": 3600,
+        "Policies": [
+          {
+            "PolicyName": "ProjectResources",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-tool:*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetBucketLocation",
+                    "s3:ListBucket"
+                  ],
+                  "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject",
+                    "s3:PutObject"
+                  ],
+                  "Resource": [
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/athena-results/*",
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/warehouse/*",
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/raw/*",
+                    "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/public/*"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "athena:StartQueryExecution",
+                    "athena:GetQueryExecution",
+                    "athena:GetQueryResults",
+                    "athena:StopQueryExecution"
+                  ],
+                  "Resource": "arn:aws:athena:us-east-1:414135856271:workgroup/connectivity-copilot"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "glue:GetDatabase",
+                    "glue:GetTable",
+                    "glue:GetPartitions"
+                  ],
+                  "Resource": [
+                    "arn:aws:glue:us-east-1:414135856271:catalog",
+                    "arn:aws:glue:us-east-1:414135856271:database/connectivity_copilot",
+                    "arn:aws:glue:us-east-1:414135856271:table/connectivity_copilot/*"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ToolFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "connectivity-copilot-tool",
+        "Code": {
+          "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+          "S3Key": "artifacts/lambda-v1.zip"
+        },
+        "Handler": "cloud_runtime.tool",
+        "Role": "arn:aws:iam::414135856271:role/connectivity-copilot-tool",
+        "Runtime": "python3.12",
+        "MemorySize": 256,
+        "Timeout": 90,
+        "Architectures": [
+          "x86_64"
+        ],
+        "Environment": {
+          "Variables": {
+            "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1"
+          }
+        }
+      }
+    },
+    "ApiRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "connectivity-copilot-api",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Path": "/",
+        "MaxSessionDuration": 3600,
+        "Policies": [
+          {
+            "PolicyName": "ProjectResources",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-api:*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject"
+                  ],
+                  "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/public/*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ApiFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "connectivity-copilot-api",
+        "Code": {
+          "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+          "S3Key": "artifacts/api-3a83de46f286c24c.zip"
+        },
+        "Handler": "api_runtime.handler",
+        "Role": "arn:aws:iam::414135856271:role/connectivity-copilot-api",
+        "Runtime": "python3.12",
+        "MemorySize": 256,
+        "Timeout": 15,
+        "Architectures": [
+          "x86_64"
+        ],
+        "Environment": {
+          "Variables": {
+            "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1"
+          }
+        }
+      }
+    },
+    "AgentRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "connectivity-copilot-agent",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "bedrock-agentcore.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole",
+              "Condition": {
+                "StringEquals": {
+                  "aws:SourceAccount": "414135856271"
+                },
+                "ArnLike": {
+                  "aws:SourceArn": "arn:aws:bedrock-agentcore:us-east-1:414135856271:*"
+                }
+              }
+            }
+          ]
+        },
+        "Path": "/",
+        "MaxSessionDuration": 3600,
+        "Policies": [
+          {
+            "PolicyName": "ProjectResources",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "lambda:InvokeFunction"
+                  ],
+                  "Resource": "arn:aws:lambda:us-east-1:414135856271:function:connectivity-copilot-tool"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "bedrock:InvokeModel",
+                    "bedrock:InvokeModelWithResponseStream"
+                  ],
+                  "Resource": [
+                    "arn:aws:bedrock:us-east-1:414135856271:inference-profile/us.amazon.nova-lite-v1:0",
+                    "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0",
+                    "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-lite-v1:0",
+                    "arn:aws:bedrock:us-west-2::foundation-model/amazon.nova-lite-v1:0"
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject"
+                  ],
+                  "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/artifacts/*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogGroup",
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents",
+                    "logs:DescribeLogStreams"
+                  ],
+                  "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/bedrock-agentcore/runtimes/*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "AgentRuntime": {
+      "Type": "AWS::BedrockAgentCore::Runtime",
+      "Properties": {
+        "AgentRuntimeName": "connectivity_copilot",
+        "RoleArn": "arn:aws:iam::414135856271:role/connectivity-copilot-agent",
+        "AgentRuntimeArtifact": {
+          "CodeConfiguration": {
+            "Code": {
+              "S3": {
+                "Bucket": "connectivity-copilot-414135856271-us-east-1",
+                "Prefix": "artifacts/agent-55e27c57fe7fe063.zip"
+              }
+            },
+            "Runtime": "PYTHON_3_12",
+            "EntryPoint": [
+              "agent_runtime.py"
+            ]
+          }
+        },
+        "NetworkConfiguration": {
+          "NetworkMode": "PUBLIC"
+        },
+        "ProtocolConfiguration": "HTTP",
+        "EnvironmentVariables": {
+          "MODEL_ID": "us.amazon.nova-lite-v1:0",
+          "TOOL_FUNCTION": "connectivity-copilot-tool"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "collector": {
+      "key": "artifacts/lambda-477bcdfc15cb9064.zip"
+    },
+    "api": {
+      "key": "artifacts/api-3a83de46f286c24c.zip"
+    },
+    "tool": {
+      "key": "artifacts/lambda-v1.zip"
+    },
+    "agent": {
+      "key": "artifacts/agent-55e27c57fe7fe063.zip"
+    }
+  }
+}

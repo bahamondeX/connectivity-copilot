@@ -1,0 +1,188 @@
+{
+  "Type": "AWS::IAM::Role",
+  "Properties": {
+    "RoleName": "connectivity-copilot-tenant-worker",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "Policies": [
+      {
+        "PolicyName": "TenantResources",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+              ],
+              "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-tenant-worker:*"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:GetItem"
+              ],
+              "Resource": [
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-users",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:GetItem",
+                "dynamodb:Query"
+              ],
+              "Resource": "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-hosts"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "athena:StartQueryExecution",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:StopQueryExecution"
+              ],
+              "Resource": "arn:aws:athena:us-east-1:414135856271:workgroup/connectivity-copilot"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "glue:GetDatabase",
+                "glue:GetTable",
+                "glue:GetPartitions",
+                "glue:UpdateTable"
+              ],
+              "Resource": [
+                "arn:aws:glue:us-east-1:414135856271:catalog",
+                "arn:aws:glue:us-east-1:414135856271:database/connectivity_copilot",
+                "arn:aws:glue:us-east-1:414135856271:table/connectivity_copilot/tenant_measurements"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketLocation"
+              ],
+              "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:ListBucket",
+                "s3:ListBucketVersions"
+              ],
+              "Resource": "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1",
+              "Condition": {
+                "StringLike": {
+                  "s3:prefix": [
+                    "tenant-raw/*",
+                    "tenant-cache/*",
+                    "tenant-evidence/*",
+                    "warehouse/tenant_measurements/*",
+                    "warehouse/tenant_measurements/",
+                    "warehouse/tenant_measurements",
+                    "athena-results/*",
+                    "athena-results/",
+                    "athena-results"
+                  ]
+                }
+              }
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject"
+              ],
+              "Resource": [
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/warehouse/tenant_measurements/*",
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/athena-results/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:PutItem",
+                "dynamodb:UpdateItem"
+              ],
+              "Resource": [
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-hosts",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-control",
+                "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-users"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:DeleteItem"
+              ],
+              "Resource": "arn:aws:dynamodb:us-east-1:414135856271:table/connectivity-copilot-hosts"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion"
+              ],
+              "Resource": [
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/tenant-raw/*",
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/tenant-cache/*",
+                "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/tenant-evidence/*"
+              ]
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "sqs:ReceiveMessage",
+                "sqs:DeleteMessage",
+                "sqs:GetQueueAttributes"
+              ],
+              "Resource": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-jobs"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "kms:Sign"
+              ],
+              "Resource": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "cognito-idp:AdminDeleteUser"
+              ],
+              "Resource": "arn:aws:cognito-idp:us-east-1:414135856271:userpool/us-east-1_2qsSljHrN"
+            },
+            {
+              "Effect": "Allow",
+              "Action": [
+                "bedrock-agentcore:InvokeAgentRuntime"
+              ],
+              "Resource": [
+                "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+                "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl/runtime-endpoint/DEFAULT"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "UpdateReplacePolicy": "Retain",
+  "DeletionPolicy": "Retain"
+}

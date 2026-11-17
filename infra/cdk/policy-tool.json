@@ -1,0 +1,28 @@
+[
+  {
+    "PolicyName": "ProjectResources",
+    "PolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Resource": "arn:aws:logs:us-east-1:414135856271:log-group:/aws/lambda/connectivity-copilot-tool:*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "s3:GetObject"
+          ],
+          "Resource": [
+            "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/evidence/latest.json",
+            "arn:aws:s3:::connectivity-copilot-414135856271-us-east-1/evidence/snapshots/*"
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,52 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Connectivity-only staging resources; uses temporary CLI credentials and creates no IAM deployment roles.
+Metadata:
+  cfn-lint:
+    config:
+      ignore_checks: [W2001] # Required by CDK bootstrap CLI; never grant policies from these parameters.
+Parameters:
+  FileAssetsBucketKmsKeyId:
+    Type: String
+    Default: AWS_MANAGED_KEY
+  PublicAccessBlockConfiguration:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true"]
+  BootstrapVariant:
+    Type: String
+    Default: ConnectivityCopilot-FileAssetsOnly
+  Qualifier:
+    Type: String
+    Default: ccopilot
+Resources:
+  Assets:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub connectivity-copilot-cdk-${AWS::AccountId}-${AWS::Region}
+      VersioningConfiguration: {Status: Enabled}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: old-assets
+            Status: Enabled
+            NoncurrentVersionExpiration: {NoncurrentDays: 30}
+            AbortIncompleteMultipartUpload: {DaysAfterInitiation: 1}
+  CdkBootstrapVersion:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub /cdk-bootstrap/${Qualifier}/version
+      Type: String
+      Value: '6'
+Outputs:
+  BucketName: {Value: !Ref Assets}
+  BucketDomainName: {Value: !GetAtt Assets.RegionalDomainName}
+  BootstrapVersion: {Value: !GetAtt CdkBootstrapVersion.Value}

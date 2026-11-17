@@ -1,4 +1,5 @@
 import unittest
+
 from http_semantics import classify_http, is_failure, is_redirect
 
 

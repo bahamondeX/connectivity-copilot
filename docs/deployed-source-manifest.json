@@ -1,95 +1,207 @@
 {
-  "description": "Exact deployed first-party entrypoints and helpers, operational scripts, tests and documentation. No credentials, raw observations, dependencies or deployment binaries. Existing repository content remains unchanged outside the included paths.",
+  "description": "Version-pinned active tenant Lambda and AgentCore first-party sources. Identity hooks retain their previous artifact; legacy functions retain Phase1 artifacts. Frontend publication is recorded independently. Backend code deployment does not by itself prove the model or MCP client flow.",
+  "lambda_artifact": "artifacts/phase2/lambda-8fff435dbfa45b46e337c18fe237fd6ea1000912506fffb2084e05b56c3b625f.zip",
+  "agent_artifact": "artifacts/phase2/agent-311194c9653cc13ac851a9f19cc3e93b18d98a84614a0b0accf3d7e9147f6201.zip",
+  "agentcore_default_version": "10",
+  "frontend_deployment": "dpl_HCBpz9gZwC9Fapkz724hYkhAPwP1",
+  "frontend_domain": "https://connectivity.oscarbahamonde.com",
   "files": [
     {
       "path": "deploy/agent_runtime.py",
-      "sha256": "26c870edca0951659b2cb7534f7797163b830151d85dccdd4115d3ab1497f239",
-      "bytes": 3490
+      "sha256": "574fc248d189531b6be0ad244c69e4392d270435d487a2921d39bab2e711996d"
     },
     {
       "path": "deploy/api_runtime.py",
-      "sha256": "4b0d6fb2d66c1efc5750addae40dd9b319ebf07a923937e990bfc12c0bf9bb3b",
-      "bytes": 870
+      "sha256": "ec4702dadea5f33634f8163bedabda771868761d69c3b4bb9b7cf1a5397ea4f9"
+    },
+    {
+      "path": "deploy/auth_triggers.py",
+      "sha256": "995484a47e5433289b4d4bd66c6e8e257cf10e70c98eef8461b62d31db0dcf4b"
     },
     {
       "path": "deploy/cloud_runtime.py",
-      "sha256": "6f14500332c3b82050f55236caf1ddee724f8d281bbf0aba7f9de2b001b19344",
-      "bytes": 8256
+      "sha256": "5a06721fa5261f76dd20bf052c8cdcf0dc3a80f73fd0ee99d045233440918295"
     },
     {
-      "path": "deploy/configure_schedule.py",
-      "sha256": "54bf9d9b986a8fa54dcce88620b4302fb8426876e3aa97c6cd737c2b376ce4b9",
-      "bytes": 5081
+      "path": "copilot/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "deploy/deploy_update.py",
-      "sha256": "a9070243ba4e4d165a8e366a67b39418a98c1890c55a23fe593ea0d79c90001c",
-      "bytes": 3373
+      "path": "copilot/agent_evidence.py",
+      "sha256": "3a824617deb15f60dbfc91313a010c96c34468dbb29619c4b9de50bed903d075"
     },
     {
-      "path": "deploy/deployment-artifacts.json",
-      "sha256": "2a04f5e95ca4bff58772b8a42c4d43c7486f3c71ddd225389a5482f8d5ee303f",
-      "bytes": 605
+      "path": "copilot/agent_reports.py",
+      "sha256": "c021d4bf653a1d07f8c45ea1e25eb761cd0294809694a71e36b99b801251bbfe"
     },
     {
-      "path": "deploy/enable_schedules.py",
-      "sha256": "be988abb9b3d46be8b0fdeb8a125041ab403a151e8a1d0e27dd7570c884a20e4",
-      "bytes": 1222
+      "path": "copilot/api.py",
+      "sha256": "13ecf91586f3d5a02e3262d6830d24d76cb0638a3d4866047d7a9d476d5bef87"
     },
     {
-      "path": "deploy/enabled-schedules.json",
-      "sha256": "dd46819838662b6f2eed13548a0882197eda6bee4a6a4edffbfa551dd5c7068b",
-      "bytes": 202
+      "path": "copilot/baseline_queries.py",
+      "sha256": "c660752b3967c1c328afb169210defa80a949143fdb99ffef481de5608e26c5f"
+    },
+    {
+      "path": "copilot/baselines.py",
+      "sha256": "e287fc3bc01ca8398507b309c0eb6bd176f4805e989de14815809760062a4f74"
+    },
+    {
+      "path": "copilot/cli.py",
+      "sha256": "6820bdf72f241ca98aeb79f28278cb3598e81acc6db26937b978e405c40281d6"
+    },
+    {
+      "path": "copilot/cloud_contracts.py",
+      "sha256": "4f511da906bc34d922bba97d9f988a75a65399b16ff3c9e135126e56caf27da8"
+    },
+    {
+      "path": "copilot/diagnosis.py",
+      "sha256": "3607a454c5986f99e860715738f91467a5da7c88f84328d6807724f7471c7d79"
+    },
+    {
+      "path": "copilot/identity.py",
+      "sha256": "10b745e2d7e7d5bf936b4c6889aad6136cc8e41187c046354514cdc9eb53f971"
+    },
+    {
+      "path": "copilot/lambda_handler.py",
+      "sha256": "35a16d4b99fa611b83c00b6e0b4c034382edc51b51942768eb35a8eebdc9f35a"
+    },
+    {
+      "path": "copilot/lighthouse_evidence.py",
+      "sha256": "58f96e5df258216942021b83df38d0d459dd64f14016d2421f60d2540541bcda"
+    },
+    {
+      "path": "copilot/network_security.py",
+      "sha256": "62fca6518456e2a24d1387b667f4ff94044792964c6b934f33a82d6464490f99"
+    },
+    {
+      "path": "copilot/operational_metrics.py",
+      "sha256": "3d29318d7da91b3caedc2e8f4f1adab1afffb1625faac240a3979276aae46e9e"
+    },
+    {
+      "path": "copilot/probe.py",
+      "sha256": "9d75db50dd25bf07a1b54492edf5074f2df84c7a4de7a865ef4e3384d3c4bac5"
+    },
+    {
+      "path": "copilot/proxy_consumer.py",
+      "sha256": "3531dabe2e05088dde1e1c428800f9854b7c68b02408f3951bf631c5d5f749b4"
+    },
+    {
+      "path": "copilot/proxy_control.py",
+      "sha256": "407056248d7ce688076cc7dae2e558ab3ba7df8b3f9bb9e06b3ff963a8df9f4d"
+    },
+    {
+      "path": "copilot/proxy_events.py",
+      "sha256": "08ecf258ea2727483d5f37c82037b5bd771ac141f296dbc14eef85ee0fbafac0"
+    },
+    {
+      "path": "copilot/proxy_ingest.py",
+      "sha256": "a473f4275e98e8fc1e732b3c61d0d22a70f889506904e536442d601965128c44"
+    },
+    {
+      "path": "copilot/proxy_queries.py",
+      "sha256": "a808e482098af7b386f6e10400c86c9977b2fbcd26c42a6833048e107c52d497"
+    },
+    {
+      "path": "copilot/proxy_retention.py",
+      "sha256": "2f6027f240334b01d6b1d243b00271552c1e19ee5598e610108023dd81938f47"
+    },
+    {
+      "path": "copilot/proxy_store.py",
+      "sha256": "03f0546ded8f98fcbf4a7b5bd02dcefa7ab0a380fffdcb2e8d55ebe28c93588a"
+    },
+    {
+      "path": "copilot/readonly_mcp.py",
+      "sha256": "8c248be3b5ec5c00cd871612c754ea18f28519d3600b23290377bdfcf8d0085d"
+    },
+    {
+      "path": "copilot/ripe.py",
+      "sha256": "83df68814124c21a058f948a8f42dbf6c3c6c216f37b78ee28f54bbf9f45e646"
+    },
+    {
+      "path": "copilot/schemas/CAUCE-LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "copilot/schemas/CAUCE-NOTICE.md",
+      "sha256": "cadbe3f0c0dc00f900486548cb1608bc61d9d72ab8bd67c9e7bfddc100dffd8c"
+    },
+    {
+      "path": "copilot/schemas/cauce-access-log-1.1.json",
+      "sha256": "ce7d9ceef5dbb30d507cc61e0d439fa08cb591fe0a7f0fe202d333e9cc653cd7"
+    },
+    {
+      "path": "copilot/service_tokens.py",
+      "sha256": "c301be98245baadb903dd228e0ad5ff8b56efff5ff30816150e778573b4f04ce"
+    },
+    {
+      "path": "copilot/store.py",
+      "sha256": "5d8953c8ec7c0459be1d8510f767690841bf2c336c459a530193e9e53b31c3d9"
+    },
+    {
+      "path": "copilot/tenant_queries.py",
+      "sha256": "e84730df700a4b4e6c135f8d4f363629c591f07d32b8cde52b9f07d6f97340db"
+    },
+    {
+      "path": "copilot/tenant_search.py",
+      "sha256": "e4d2e64c20eb8214c6dee012b23f244aff069a725d17261e49a5c1465e5a5468"
+    },
+    {
+      "path": "copilot/tenant_store.py",
+      "sha256": "f636c96b98a3f3e6e4d2935c1d13dff6a65f06cae06cf27ecb32a7f6881fe033"
+    },
+    {
+      "path": "copilot/tools.py",
+      "sha256": "94b8d0f0000fd5002b12ac7a87248c0b1160a968214251d66ec0bdb2fb39209e"
     },
     {
       "path": "deploy/evidence.py",
-      "sha256": "0c5e1db102e829319f17ed49aad0735605518ca3d77551eb3e6640304124660d",
-      "bytes": 2346
+      "sha256": "5dd6f7284db0fd07b0109bb094f55d0b5dd821fa4481acd68bc8c6b9ce9ebebb"
     },
     {
       "path": "deploy/freshness.py",
-      "sha256": "0be4611eab257cb9d8b0a3d1a10f7d9fc4a38fd1424ad9b1979bf3d0be795d12",
-      "bytes": 1239
+      "sha256": "64e62e6bf5dc8b05083436c3d673b80c8a8a72f6a3c748c2880ccb555fb9e4e0"
     },
     {
       "path": "deploy/http_semantics.py",
-      "sha256": "31b1bdf188783e0df4ef7cc95b624dbfb1a394c55f78f6b5e1ea10faa1803c5b",
-      "bytes": 412
+      "sha256": "31b1bdf188783e0df4ef7cc95b624dbfb1a394c55f78f6b5e1ea10faa1803c5b"
     },
     {
-      "path": "deploy/log-security.json",
-      "sha256": "9043b896c782e039f6ff3ce68aaf28ba2423b5b27affef19eb47d3ceec43f412",
-      "bytes": 213
+      "path": "deploy/mcp_api.py",
+      "sha256": "6256da6b111552ba725968fdbb42e3045029651fd75acf0ea1d895f7ce2a969b"
     },
     {
-      "path": "deploy/schedule-resources.json",
-      "sha256": "cf0cd275d8d930f21bdc0aef58034756fcc40a8db61d3d130992913e3f4e7bd8",
-      "bytes": 304
+      "path": "deploy/mcp_readers.py",
+      "sha256": "3a32367a7313bc89a48d49655dda301608b288b318e977d58bb744cb092a53b8"
     },
     {
-      "path": "deploy/secure_logs.py",
-      "sha256": "2137f52ecd10a97ccfe7949701d73fb2bfc12b2f1e51333b6fb3265d3132b64b",
-      "bytes": 1928
+      "path": "deploy/proxy_ingest_api.py",
+      "sha256": "b4d4197bf248e5a4921aab5d81b4e4b38b0111c4807761d7c86bb4a85ac8791f"
     },
     {
-      "path": "deploy/test_evidence.py",
-      "sha256": "93056becdbb930bfd94026fab529ba714201e261038f4d3e08579b5b1572c0b4",
-      "bytes": 2078
+      "path": "deploy/proxy_management.py",
+      "sha256": "05d0f3d20cc988350b11364547dea17a287669a93a862ca49cc52f19f08ad698"
     },
     {
-      "path": "deploy/test_freshness.py",
-      "sha256": "a46ce2cf9a4bdf177c0660e3e45f40e807893117296074f51847b267884cac81",
-      "bytes": 1262
+      "path": "deploy/proxy_runtime.py",
+      "sha256": "8b791fcc976c5effde48350762573a233e4c8c232a19887fb808d692e62a8d44"
     },
     {
-      "path": "deploy/test_http_semantics.py",
-      "sha256": "d4b28cf3116971aec89480d7d1117e20a35e642dc70e19a1f13fea271edde783",
-      "bytes": 857
+      "path": "deploy/safe_probe.py",
+      "sha256": "09d316d47cb43440d5d9d30bd7adaf51d73aa9481e8b6815c5728195db2cd53a"
     },
     {
-      "path": "docs/DEPLOYMENT.md",
-      "sha256": "f61e4d33c464a99c63e4ca025041977ec13d248f4863a09555166cf67b996930",
-      "bytes": 8487
+      "path": "deploy/tenant_api.py",
+      "sha256": "df3e12e2634634245e7b1c230df43f4350193caea786be81e48b543acec07f34"
+    },
+    {
+      "path": "deploy/tenant_workers.py",
+      "sha256": "18b637d9e7c3470f96b3bbd421c944dd6c7a844ce4aa5569872dbdf9a1d44abf"
     }
-  ]
+  ],
+  "frontend_source_commit": "04c3530",
+  "frontend_verification_receipt": "evidence/dashboard-series-live.json",
+  "lambda_artifact_version": "VjHeNFERWQ6tXgzYyVJyR30uZN1ezlsB",
+  "agent_artifact_version": "muN50W2VRfbXeVNJeIgM56f8zC9WMX5B",
+  "backend_source_commit": "9b728f5109ab0f8839e25d6e2e92b7e9c8fda53e"
 }

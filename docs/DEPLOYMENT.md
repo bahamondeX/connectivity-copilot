@@ -1,3 +1,68 @@
+# Current verified status — 2026-11-17
+
+Google sign-in was verified in the real Chrome session through Cognito to the
+private dashboard, including the direct Google button after redeployment.
+The confirmed native administrator retained sub
+`64f864b8-2091-708a-e408-35a7e08e8678`, its two existing hosts and Athena evidence.
+The Google provider was added by a guarded Identity-stack update without replacing
+the pool/client or changing other resources. The credential was uploaded opaquely
+to the existing Secrets Manager secret; no secret value was printed or retrieved.
+
+Production frontend is `dpl_HCBpz9gZwC9Fapkz724hYkhAPwP1`, READY, assigned to
+https://connectivity.oscarbahamonde.com. The new private dashboard displays pinned
+Athena evidence as separate measured series and paginates within the same query.
+The live Chrome check loaded 200 then 400 of 627 rows. A server-rendering cookie
+forwarding issue found in the first publication was corrected in `04c3530` and
+verified in the actual deployed session. [UI receipt](evidence/README.md).
+Google's audience is still the authorized test audience; this does not certify
+general-public Google access. Native registration still requires email confirmation;
+delivery to a newly registered user's mailbox is not newly verified by this test.
+
+The earlier retention follow-up and one-time maintenance receipt remain valid.
+The guarded backend release is complete: AgentCore DEFAULT **10 READY** and all
+five active tenant Lambdas use the version-pinned `8fff435d…625f` archive.
+Identity hooks and legacy function code were not updated. The worker's original
+IAM permissions were preserved with the reviewed boundary and three additional
+baseline authorization pairs; the private HTTP MCP flag is enabled.
+[Backend release receipt](evidence/README.md) and
+[IAM readback receipt](evidence/README.md).
+
+Typed reports, es/en, budgeted baseline reads and the read-only HTTP MCP adapter
+are deployed. Two real historical Athena queries succeeded under engine3 and
+published four dimension groups; their EMF availability metric was extracted by
+CloudWatch. This verifies the read pipeline, not that every group has enough
+history for an anomaly. [Baseline receipt](evidence/README.md).
+The paid-model/authenticated MCP client flow still requires its postrelease canary. Internal MCP
+consumption by the agent is a separate, default-off increment under review.
+Cauce infrastructure/ingress is not activated; domain ownership verification and
+real AWS collector integration remain pending. Nameslink requested owner MFA
+before saving the first TXT; no domain proof has been synthesized.
+[Full execution roadmap](ROADMAP.md).
+
+## Historical Phase2 snapshots
+
+The dated records below preserve their original observations; pending-Google and
+disabled-retention statements are superseded by the updates above and the
+[retention follow-up](PHASE_2_FOLLOWUP.md).
+
+# Current deployment — Phase 2 private production
+
+Verified 2026-11-16: https://connectivity.oscarbahamonde.com . [Phase2 current report](PHASE_2_HANDOFF.md) and [live-state evidence](evidence/README.md) supersede all historical deployment instructions below. Production Vercel `dpl_GoZpaXtSvAgUKHRG2gJyh2jC81be`; AgentCoreDEFAULT 9 READY requires signed tenant context. Private data routes reject anonymous access. New dispatcher enabled; legacy schedules off/collector 0; retention maintenance off pending specific approval.422/422 rows migrated, 0 missing. Google and actual email/HostedUI completion remain pending. Do not run legacy `make deploy` or historical enable-scheduler scripts after cutover.
+
+## Historical Phase1 and earlier record
+
+# Current deployment — Phase 1
+
+Verified 2026-11-16: https://connectivity.oscarbahamonde.com . [Phase 1 report](PHASE_1.md) is authoritative for the current state; [receipts](evidence/README.md), [runbook](RUNBOOK.md) and [architecture](ARCHITECTURE.md) record exact resources, source hashes, rollback and costs.
+
+The active deployment path is make ci → fresh pinned build → safe CDK deploy → live collection/AgentCore verification → versioned SSE-KMS source backup → schedule restore. The deployed dashboard uses /overview to pair the same query/window; redirects are measured separately, and the 500-row query cutoff has been removed. AgentCore DEFAULT6 is READY. New backup bucket and key are private retained resources. No resource was duplicated or replaced.
+
+Vercel uses project root frontend, Node22 and install command npx --yes npm@11.20.0 ci (matching the tested local npm). Source files must retain the frontend/ path prefix when published through the connected deployment API. The successful production deployment is dpl_BegafhegfK1LN4ncjsFQDrviTQvE. Earlier failed frontend builds did not replace the previous live deployment.
+
+## Historical pre-Phase-1 deployment record
+
+Everything below is dated history. In particular version4, never-followed redirects, LIMIT500, separate evidence queries, v1 patch packaging and older test counts are superseded by Phase 1. Historical deploy scripts/JSON snapshots are reference material; use the current Makefile/runbook.
+
 # Connectivity Copilot: verified AWS deployment
 
 Verified on 2026-11-16. Public dashboard: https://connectivity.oscarbahamonde.com .
@@ -177,3 +242,7 @@ actions are unset. deploy_update.py requires pre-existing v1 dependency ZIPs in
 /tmp and does not rebuild dependencies from scratch. The JSON resource files are
 point-in-time snapshots; DISABLED in schedule-resources.json precedes ENABLED in
 enabled-schedules.json. Review live configuration before running these scripts.
+
+## Phase 2 checkpoint (not complete)
+
+An isolated Cognito/DynamoDB/SQS/KMS identity foundation and identity hooks have been deployed. The tenant API/workers/agent/UI and history migration/private cutover are not deployed. Production remains Phase1. AWS temporary CLI access expired before the first tenant-staging STS check; Google consent/client creation also remains pending. `docs/PHASE_2_HANDOFF.md` records exact evidence, code/deployment differences, costs and safe resumption. Do not infer multi-user production readiness from the presence of a Cognito pool or desired artifact IDs in configuration.

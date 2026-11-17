@@ -1,0 +1,58 @@
+[
+  {
+    "ResourceType": "AWS::IAM::Role",
+    "LogicalResourceId": "CollectorRole",
+    "ResourceIdentifier": {
+      "RoleName": "connectivity-copilot-collector"
+    }
+  },
+  {
+    "ResourceType": "AWS::Lambda::Function",
+    "LogicalResourceId": "CollectorFunction",
+    "ResourceIdentifier": {
+      "FunctionName": "connectivity-copilot-collector"
+    }
+  },
+  {
+    "ResourceType": "AWS::IAM::Role",
+    "LogicalResourceId": "ToolRole",
+    "ResourceIdentifier": {
+      "RoleName": "connectivity-copilot-tool"
+    }
+  },
+  {
+    "ResourceType": "AWS::Lambda::Function",
+    "LogicalResourceId": "ToolFunction",
+    "ResourceIdentifier": {
+      "FunctionName": "connectivity-copilot-tool"
+    }
+  },
+  {
+    "ResourceType": "AWS::IAM::Role",
+    "LogicalResourceId": "ApiRole",
+    "ResourceIdentifier": {
+      "RoleName": "connectivity-copilot-api"
+    }
+  },
+  {
+    "ResourceType": "AWS::Lambda::Function",
+    "LogicalResourceId": "ApiFunction",
+    "ResourceIdentifier": {
+      "FunctionName": "connectivity-copilot-api"
+    }
+  },
+  {
+    "ResourceType": "AWS::IAM::Role",
+    "LogicalResourceId": "AgentRole",
+    "ResourceIdentifier": {
+      "RoleName": "connectivity-copilot-agent"
+    }
+  },
+  {
+    "ResourceType": "AWS::BedrockAgentCore::Runtime",
+    "LogicalResourceId": "AgentRuntime",
+    "ResourceIdentifier": {
+      "AgentRuntimeId": "connectivity_copilot-335t2IFSMl"
+    }
+  }
+]

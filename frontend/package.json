@@ -1,1 +1,1 @@
-{"name":"connectivity-copilot-ui","private":true,"scripts":{"dev":"nuxt dev","build":"nuxt build","generate":"nuxt generate"},"dependencies":{"nuxt":"^3.17.5","vue":"^3.5.13"}}
+{"name":"connectivity-copilot-ui","private":true,"scripts":{"dev":"nuxt dev","build":"nuxt build","generate":"nuxt generate"},"dependencies":{"jose":"6.2.17","nuxt":"4.6.4","vue":"^3.5.13"}}

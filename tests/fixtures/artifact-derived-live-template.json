@@ -1,0 +1,843 @@
+{
+  "original": {
+    "Resources": {
+      "TenantApi": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-api",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_api.handler",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantApiRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 29,
+          "MemorySize": 256,
+          "ReservedConcurrentExecutions": 3,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-67339e2cdfcef8d666ca4cb227b70f7d4d7ab952c8afc4e7ed9dc2c8e250df9c.zip"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1",
+              "MCP_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantApiLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantDispatcher": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-dispatcher",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_workers.dispatch",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantDispatcherRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 60,
+          "MemorySize": 256,
+          "ReservedConcurrentExecutions": 1,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-67339e2cdfcef8d666ca4cb227b70f7d4d7ab952c8afc4e7ed9dc2c8e250df9c.zip"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantDispatcherLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantWorker": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-worker",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_workers.handler",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantWorkerRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 300,
+          "MemorySize": 512,
+          "ReservedConcurrentExecutions": 1,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-67339e2cdfcef8d666ca4cb227b70f7d4d7ab952c8afc4e7ed9dc2c8e250df9c.zip"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantWorkerLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantMaintenance": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-maintenance",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_workers.maintenance",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantMaintenanceRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 300,
+          "MemorySize": 256,
+          "ReservedConcurrentExecutions": 1,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-67339e2cdfcef8d666ca4cb227b70f7d4d7ab952c8afc4e7ed9dc2c8e250df9c.zip"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantMaintenanceLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantTool": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-tool",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_workers.tool",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantToolRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 30,
+          "MemorySize": 256,
+          "ReservedConcurrentExecutions": 2,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-67339e2cdfcef8d666ca4cb227b70f7d4d7ab952c8afc4e7ed9dc2c8e250df9c.zip"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantToolLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantApiIntegration": {
+        "Type": "AWS::ApiGatewayV2::Integration",
+        "Properties": {
+          "ApiId": "vlmj7ea8uh",
+          "IntegrationType": "AWS_PROXY",
+          "IntegrationUri": {
+            "Fn::GetAtt": [
+              "TenantApi",
+              "Arn"
+            ]
+          },
+          "PayloadFormatVersion": "2.0",
+          "TimeoutInMillis": 29000
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantScheduleRole": {
+        "Type": "AWS::IAM::Role",
+        "Properties": {
+          "RoleName": "connectivity-copilot-tenant-scheduler",
+          "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Principal": {
+                  "Service": "scheduler.amazonaws.com"
+                },
+                "Action": "sts:AssumeRole",
+                "Condition": {
+                  "StringEquals": {
+                    "aws:SourceAccount": "414135856271"
+                  },
+                  "ArnEquals": {
+                    "aws:SourceArn": "arn:aws:scheduler:us-east-1:414135856271:schedule-group/connectivity-copilot"
+                  }
+                }
+              }
+            ]
+          },
+          "Policies": [
+            {
+              "PolicyName": "DispatchOnly",
+              "PolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "lambda:InvokeFunction"
+                    ],
+                    "Resource": {
+                      "Fn::GetAtt": [
+                        "TenantDispatcher",
+                        "Arn"
+                      ]
+                    }
+                  },
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "sqs:SendMessage"
+                    ],
+                    "Resource": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-tenant-failures"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantSchedule": {
+        "Type": "AWS::Scheduler::Schedule",
+        "Properties": {
+          "Name": "connectivity-tenant-dispatch",
+          "GroupName": "connectivity-copilot",
+          "ScheduleExpression": "rate(5 minutes)",
+          "State": "ENABLED",
+          "FlexibleTimeWindow": {
+            "Mode": "OFF"
+          },
+          "Target": {
+            "Arn": {
+              "Fn::GetAtt": [
+                "TenantDispatcher",
+                "Arn"
+              ]
+            },
+            "RoleArn": {
+              "Fn::GetAtt": [
+                "TenantScheduleRole",
+                "Arn"
+              ]
+            },
+            "Input": "{}",
+            "RetryPolicy": {
+              "MaximumRetryAttempts": 2,
+              "MaximumEventAgeInSeconds": 300
+            },
+            "DeadLetterConfig": {
+              "Arn": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-tenant-failures"
+            }
+          }
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantMaintenanceScheduleRole": {
+        "Type": "AWS::IAM::Role",
+        "Properties": {
+          "RoleName": "connectivity-copilot-tenant-maintenance-scheduler",
+          "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Principal": {
+                  "Service": "scheduler.amazonaws.com"
+                },
+                "Action": "sts:AssumeRole",
+                "Condition": {
+                  "StringEquals": {
+                    "aws:SourceAccount": "414135856271"
+                  },
+                  "ArnEquals": {
+                    "aws:SourceArn": "arn:aws:scheduler:us-east-1:414135856271:schedule-group/connectivity-copilot"
+                  }
+                }
+              }
+            ]
+          },
+          "Policies": [
+            {
+              "PolicyName": "RetentionOnly",
+              "PolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "lambda:InvokeFunction"
+                    ],
+                    "Resource": {
+                      "Fn::GetAtt": [
+                        "TenantMaintenance",
+                        "Arn"
+                      ]
+                    }
+                  },
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "sqs:SendMessage"
+                    ],
+                    "Resource": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-tenant-failures"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantRetentionSchedule": {
+        "Type": "AWS::Scheduler::Schedule",
+        "Properties": {
+          "Name": "connectivity-tenant-retention",
+          "GroupName": "connectivity-copilot",
+          "ScheduleExpression": "cron(0 4 * * ? *)",
+          "State": "ENABLED",
+          "FlexibleTimeWindow": {
+            "Mode": "OFF"
+          },
+          "Target": {
+            "Arn": {
+              "Fn::GetAtt": [
+                "TenantMaintenance",
+                "Arn"
+              ]
+            },
+            "RoleArn": {
+              "Fn::GetAtt": [
+                "TenantMaintenanceScheduleRole",
+                "Arn"
+              ]
+            },
+            "Input": "{}",
+            "RetryPolicy": {
+              "MaximumRetryAttempts": 1,
+              "MaximumEventAgeInSeconds": 3600
+            },
+            "DeadLetterConfig": {
+              "Arn": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-tenant-failures"
+            }
+          }
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      }
+    }
+  },
+  "desired": {
+    "Resources": {
+      "TenantApi": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-api",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_api.handler",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantApiRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 29,
+          "MemorySize": 256,
+          "ReservedConcurrentExecutions": 3,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-8fff435dbfa45b46e337c18fe237fd6ea1000912506fffb2084e05b56c3b625f.zip",
+            "S3ObjectVersion": "VjHeNFERWQ6tXgzYyVJyR30uZN1ezlsB"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1",
+              "MCP_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantApiLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantDispatcher": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-dispatcher",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_workers.dispatch",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantDispatcherRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 60,
+          "MemorySize": 256,
+          "ReservedConcurrentExecutions": 1,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-8fff435dbfa45b46e337c18fe237fd6ea1000912506fffb2084e05b56c3b625f.zip",
+            "S3ObjectVersion": "VjHeNFERWQ6tXgzYyVJyR30uZN1ezlsB"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantDispatcherLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantWorker": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-worker",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_workers.handler",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantWorkerRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 300,
+          "MemorySize": 512,
+          "ReservedConcurrentExecutions": 1,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-8fff435dbfa45b46e337c18fe237fd6ea1000912506fffb2084e05b56c3b625f.zip",
+            "S3ObjectVersion": "VjHeNFERWQ6tXgzYyVJyR30uZN1ezlsB"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantWorkerLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantMaintenance": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-maintenance",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_workers.maintenance",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantMaintenanceRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 300,
+          "MemorySize": 256,
+          "ReservedConcurrentExecutions": 1,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-8fff435dbfa45b46e337c18fe237fd6ea1000912506fffb2084e05b56c3b625f.zip",
+            "S3ObjectVersion": "VjHeNFERWQ6tXgzYyVJyR30uZN1ezlsB"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantMaintenanceLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantTool": {
+        "Type": "AWS::Lambda::Function",
+        "Properties": {
+          "FunctionName": "connectivity-copilot-tenant-tool",
+          "Runtime": "python3.12",
+          "Architectures": [
+            "x86_64"
+          ],
+          "Handler": "tenant_workers.tool",
+          "Role": {
+            "Fn::GetAtt": [
+              "TenantToolRole",
+              "Arn"
+            ]
+          },
+          "Timeout": 30,
+          "MemorySize": 256,
+          "ReservedConcurrentExecutions": 2,
+          "Code": {
+            "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+            "S3Key": "artifacts/phase2/lambda-8fff435dbfa45b46e337c18fe237fd6ea1000912506fffb2084e05b56c3b625f.zip",
+            "S3ObjectVersion": "VjHeNFERWQ6tXgzYyVJyR30uZN1ezlsB"
+          },
+          "Environment": {
+            "Variables": {
+              "LAKE_BUCKET": "connectivity-copilot-414135856271-us-east-1",
+              "USER_POOL_ID": "us-east-1_2qsSljHrN",
+              "COGNITO_ISSUER": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+              "COGNITO_CLIENT_ID": "10fh6ou4al64f1p25qsp93rf2h",
+              "JOBS_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+              "SERVICE_KEY_ARN": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+              "AGENT_RUNTIME_ARN": "arn:aws:bedrock-agentcore:us-east-1:414135856271:runtime/connectivity_copilot-335t2IFSMl",
+              "GLOBAL_DAILY_BUDGET_MICROUSD": "750000",
+              "ANALYSIS_ENABLED": "1"
+            }
+          }
+        },
+        "DependsOn": [
+          "TenantToolLogs"
+        ],
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantApiIntegration": {
+        "Type": "AWS::ApiGatewayV2::Integration",
+        "Properties": {
+          "ApiId": "vlmj7ea8uh",
+          "IntegrationType": "AWS_PROXY",
+          "IntegrationUri": {
+            "Fn::GetAtt": [
+              "TenantApi",
+              "Arn"
+            ]
+          },
+          "PayloadFormatVersion": "2.0",
+          "TimeoutInMillis": 29000
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantScheduleRole": {
+        "Type": "AWS::IAM::Role",
+        "Properties": {
+          "RoleName": "connectivity-copilot-tenant-scheduler",
+          "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Principal": {
+                  "Service": "scheduler.amazonaws.com"
+                },
+                "Action": "sts:AssumeRole",
+                "Condition": {
+                  "StringEquals": {
+                    "aws:SourceAccount": "414135856271"
+                  },
+                  "ArnEquals": {
+                    "aws:SourceArn": "arn:aws:scheduler:us-east-1:414135856271:schedule-group/connectivity-copilot"
+                  }
+                }
+              }
+            ]
+          },
+          "Policies": [
+            {
+              "PolicyName": "DispatchOnly",
+              "PolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "lambda:InvokeFunction"
+                    ],
+                    "Resource": {
+                      "Fn::GetAtt": [
+                        "TenantDispatcher",
+                        "Arn"
+                      ]
+                    }
+                  },
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "sqs:SendMessage"
+                    ],
+                    "Resource": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-tenant-failures"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantSchedule": {
+        "Type": "AWS::Scheduler::Schedule",
+        "Properties": {
+          "Name": "connectivity-tenant-dispatch",
+          "GroupName": "connectivity-copilot",
+          "ScheduleExpression": "rate(5 minutes)",
+          "State": "ENABLED",
+          "FlexibleTimeWindow": {
+            "Mode": "OFF"
+          },
+          "Target": {
+            "Arn": {
+              "Fn::GetAtt": [
+                "TenantDispatcher",
+                "Arn"
+              ]
+            },
+            "RoleArn": {
+              "Fn::GetAtt": [
+                "TenantScheduleRole",
+                "Arn"
+              ]
+            },
+            "Input": "{}",
+            "RetryPolicy": {
+              "MaximumRetryAttempts": 2,
+              "MaximumEventAgeInSeconds": 300
+            },
+            "DeadLetterConfig": {
+              "Arn": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-tenant-failures"
+            }
+          }
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantMaintenanceScheduleRole": {
+        "Type": "AWS::IAM::Role",
+        "Properties": {
+          "RoleName": "connectivity-copilot-tenant-maintenance-scheduler",
+          "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Principal": {
+                  "Service": "scheduler.amazonaws.com"
+                },
+                "Action": "sts:AssumeRole",
+                "Condition": {
+                  "StringEquals": {
+                    "aws:SourceAccount": "414135856271"
+                  },
+                  "ArnEquals": {
+                    "aws:SourceArn": "arn:aws:scheduler:us-east-1:414135856271:schedule-group/connectivity-copilot"
+                  }
+                }
+              }
+            ]
+          },
+          "Policies": [
+            {
+              "PolicyName": "RetentionOnly",
+              "PolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "lambda:InvokeFunction"
+                    ],
+                    "Resource": {
+                      "Fn::GetAtt": [
+                        "TenantMaintenance",
+                        "Arn"
+                      ]
+                    }
+                  },
+                  {
+                    "Effect": "Allow",
+                    "Action": [
+                      "sqs:SendMessage"
+                    ],
+                    "Resource": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-tenant-failures"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      },
+      "TenantRetentionSchedule": {
+        "Type": "AWS::Scheduler::Schedule",
+        "Properties": {
+          "Name": "connectivity-tenant-retention",
+          "GroupName": "connectivity-copilot",
+          "ScheduleExpression": "cron(0 4 * * ? *)",
+          "State": "ENABLED",
+          "FlexibleTimeWindow": {
+            "Mode": "OFF"
+          },
+          "Target": {
+            "Arn": {
+              "Fn::GetAtt": [
+                "TenantMaintenance",
+                "Arn"
+              ]
+            },
+            "RoleArn": {
+              "Fn::GetAtt": [
+                "TenantMaintenanceScheduleRole",
+                "Arn"
+              ]
+            },
+            "Input": "{}",
+            "RetryPolicy": {
+              "MaximumRetryAttempts": 1,
+              "MaximumEventAgeInSeconds": 3600
+            },
+            "DeadLetterConfig": {
+              "Arn": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-tenant-failures"
+            }
+          }
+        },
+        "UpdateReplacePolicy": "Retain",
+        "DeletionPolicy": "Retain"
+      }
+    }
+  }
+}
