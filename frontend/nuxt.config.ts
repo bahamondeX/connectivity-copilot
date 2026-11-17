@@ -1,6 +1,8 @@
 export default defineNuxtConfig({
+  srcDir: '.',
   compatibilityDate: '2025-01-01',
   devtools: { enabled: false },
-  runtimeConfig: { public: { apiBase: 'https://vlmj7ea8uh.execute-api.us-east-1.amazonaws.com' } },
-  app: { head: { title: 'Connectivity Copilot' } }
+  runtimeConfig: { public: { googleEnabled: false } },
+  routeRules: { '/dashboard/**': { headers: { 'Cache-Control': 'private, no-store' } }, '/api/private/**': { headers: { 'Cache-Control': 'private, no-store' } } },
+  app: { head: { title: 'Connectivity Copilot', htmlAttrs: { lang: 'es' } } }
 })

@@ -1,0 +1,2 @@
+# Optional local test engine; never included in Lambda/AgentCore artifacts.
+duckdb==1.4.3

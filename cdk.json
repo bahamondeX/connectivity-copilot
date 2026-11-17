@@ -1,0 +1,1 @@
+{"app": "python infra/app.py", "output": "cdk.out", "versionReporting": false}

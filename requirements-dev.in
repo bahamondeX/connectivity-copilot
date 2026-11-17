@@ -1,0 +1,13 @@
+-e .[cloud,test]
+ruff==0.14.5
+mypy==1.18.2
+pre-commit==4.5.0
+aws-cdk-lib==2.277.0
+constructs==10.6.0
+cfn-lint==1.43.1
+botocore[crt]==1.44.3
+-c requirements-lambda.lock
+-c requirements-agent.lock
+-r requirements-lambda.in
+-r requirements-agent.in
+moto[dynamodb,s3,cognitoidp,sqs]==5.2.5

@@ -1,0 +1,78 @@
+{
+  "ServiceKeyArn": "arn:aws:kms:us-east-1:414135856271:key/5de63911-802c-468b-8f73-c2ebcd64505a",
+  "UserPoolId": "us-east-1_2qsSljHrN",
+  "JobsQueueUrl": "https://sqs.us-east-1.amazonaws.com/414135856271/connectivity-copilot-jobs",
+  "GoogleSecretArn": "arn:aws:secretsmanager:us-east-1:414135856271:secret:connectivity-copilot/google-oauth-oiEoBt",
+  "Issuer": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2qsSljHrN",
+  "ClientId": "10fh6ou4al64f1p25qsp93rf2h",
+  "ControlTable": "connectivity-copilot-control",
+  "HostsTable": "connectivity-copilot-hosts",
+  "Domain": "https://connectivity-copilot-414135856271.auth.us-east-1.amazoncognito.com",
+  "JobsQueueArn": "arn:aws:sqs:us-east-1:414135856271:connectivity-copilot-jobs",
+  "UsersTable": "connectivity-copilot-users",
+  "HooksArtifact": "artifacts/phase2/lambda-67339e2cdfcef8d666ca4cb227b70f7d4d7ab952c8afc4e7ed9dc2c8e250df9c.zip",
+  "ServicesArtifact": "artifacts/phase2/lambda-8fff435dbfa45b46e337c18fe237fd6ea1000912506fffb2084e05b56c3b625f.zip",
+  "TenantActive": true,
+  "AgentTenantReady": true,
+  "LegacyFunctionArtifacts": {
+    "CollectorFunction": {
+      "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+      "S3Key": "artifacts/phase1/lambda-b79d29451674a0b2653608897b10b510d83c81352477168a71ebc57e798e877d.zip"
+    },
+    "ToolFunction": {
+      "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+      "S3Key": "artifacts/phase1/lambda-b79d29451674a0b2653608897b10b510d83c81352477168a71ebc57e798e877d.zip"
+    },
+    "ApiFunction": {
+      "S3Bucket": "connectivity-copilot-414135856271-us-east-1",
+      "S3Key": "artifacts/phase1/lambda-b79d29451674a0b2653608897b10b510d83c81352477168a71ebc57e798e877d.zip"
+    }
+  },
+  "LegacyImportedRoutes": {
+    "LegacyAgentRoute": {
+      "route_id": "8virxbo",
+      "properties": {
+        "RouteKey": "GET /agent",
+        "AuthorizationType": "NONE",
+        "Target": "integrations/0yqaidc",
+        "ApiId": "vlmj7ea8uh"
+      }
+    },
+    "LegacyDiagnosisRoute": {
+      "route_id": "j4k2tsa",
+      "properties": {
+        "RouteKey": "GET /diagnosis",
+        "AuthorizationType": "NONE",
+        "Target": "integrations/0yqaidc",
+        "ApiId": "vlmj7ea8uh"
+      }
+    },
+    "LegacyMeasurementsRoute": {
+      "route_id": "sqiezz0",
+      "properties": {
+        "RouteKey": "GET /measurements",
+        "AuthorizationType": "NONE",
+        "Target": "integrations/0yqaidc",
+        "ApiId": "vlmj7ea8uh"
+      }
+    }
+  },
+  "GoogleClientId": "893590220125-sb3dp70jlfnjtboacu5bdejn11m1bcoj.apps.googleusercontent.com",
+  "GoogleConfigured": true,
+  "GoogleEnabled": true,
+  "AdminSub": "64f864b8-2091-708a-e408-35a7e08e8678",
+  "TenantGateway": {
+    "integration": "wbxddmn",
+    "authorizer": "r7imkp"
+  },
+  "RetentionEnabled": true,
+  "WorkerBaselineEnabled": true,
+  "McpEnabled": true,
+  "ServicesArtifactVersion": "VjHeNFERWQ6tXgzYyVJyR30uZN1ezlsB",
+  "AgentArtifactKey": "artifacts/phase2/agent-311194c9653cc13ac851a9f19cc3e93b18d98a84614a0b0accf3d7e9147f6201.zip",
+  "AgentArtifactVersion": "muN50W2VRfbXeVNJeIgM56f8zC9WMX5B",
+  "ApiArtifact": "artifacts/phase2/lambda-fca2ee4701a97bb4f721144aeabe61f4a1f46b66698f7a5cc52a320f1634ea69.zip",
+  "ApiArtifactVersion": "RKl__ddF3ItAbG1Mk62bxVp_jSAdIDzA",
+  "WorkerArtifact": "artifacts/phase2/lambda-fca2ee4701a97bb4f721144aeabe61f4a1f46b66698f7a5cc52a320f1634ea69.zip",
+  "WorkerArtifactVersion": "RKl__ddF3ItAbG1Mk62bxVp_jSAdIDzA"
+}

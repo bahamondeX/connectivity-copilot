@@ -1,0 +1,57 @@
+{
+  "account": "414135856271",
+  "region": "us-east-1",
+  "generator": "uvx iam-policy-autopilot@latest",
+  "resolved_version": "0.4.0",
+  "source_commit": "8229d2d8b714efacd8335bb64868842cc1095319",
+  "generated_at": "2026-11-17",
+  "source_sha256": {
+    "deploy/tenant_workers.py": "18b637d9e7c3470f96b3bbd421c944dd6c7a844ce4aa5569872dbdf9a1d44abf",
+    "copilot/tenant_store.py": "f636c96b98a3f3e6e4d2935c1d13dff6a65f06cae06cf27ecb32a7f6881fe033",
+    "copilot/service_tokens.py": "c301be98245baadb903dd228e0ad5ff8b56efff5ff30816150e778573b4f04ce",
+    "copilot/identity.py": "10b745e2d7e7d5bf936b4c6889aad6136cc8e41187c046354514cdc9eb53f971"
+  },
+  "sdk_sha256": {
+    "boto3/dynamodb/table.py": "ba2f282fadf8a44e9474c88de8ccf9d30023450902175a65abd5ec6d41206d6c",
+    "boto3/resources/action.py": "bcf7d51d5817886aa1c298114820bb952b18def1a382c4a26215dad7808c02ac",
+    "botocore/client.py": "0e7b790ccb6aa2ca34803c6878aaead7db9108eee4e3fba0aa66008b647967f9"
+  },
+  "baseline_sha256": "6ddbd0801814741b1264f69cbd3ef243e9935b8fc3bfe20f9b15631c76d430e5",
+  "approved_role_sha256": "8d366e11f6b711bb7036e1770939196b589c24a364fffccfc29401d2624cced2",
+  "authorization_review_sha256": "7f744e3ccabd6f8eac2f5f805ccb3462fb7057665d29ecab938eb22f05e16210",
+  "live_role_verified": {
+    "trust_matches_template": true,
+    "inline_matches_template": true,
+    "attached_managed_policies": [],
+    "permissions_boundary": null
+  },
+  "service_hints": [
+    "dynamodb",
+    "athena",
+    "s3",
+    "sqs",
+    "kms",
+    "cognito-idp",
+    "bedrock-agentcore"
+  ],
+  "applied": false,
+  "generator_flags": [
+    "generate-policies",
+    "<absolute source_sha256 files>",
+    "<absolute SDK sdk_sha256 files>",
+    "--region",
+    "us-east-1",
+    "--account",
+    "414135856271",
+    "--service-hints",
+    "dynamodb",
+    "athena",
+    "s3",
+    "sqs",
+    "kms",
+    "cognito-idp",
+    "bedrock-agentcore",
+    "--pretty"
+  ],
+  "telemetry_disabled_for_final_run": true
+}

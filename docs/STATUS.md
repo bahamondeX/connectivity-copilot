@@ -1,9 +1,18 @@
-# Implementation status
+# Current status
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for the deployment task's evidence and source synchronization review.
+See [verified release](PRODUCTION_CANARY_UI_RELEASE.md) for the latest deployment
+and [private receipt policy](evidence/README.md) for excluded operational evidence.
 
-The supplied deployment bundle reports working scheduled HTTPS collection, S3/Iceberg/Glue/Athena, cached FastAPI results, AgentCore/LangGraph/Bedrock analysis and the custom-domain Nuxt dashboard. The sync task did not repeat live AWS verification.
+The production landing and Cognito registration entrypoints are deployed at
+https://connectivity.oscarbahamonde.com. Anonymous login/signup/Google redirects
+and private-route denial have been verified. Fresh email confirmation and full
+Google exchange remain untested; the existing Google test audience is unchanged.
 
-Validation after merge: 39 tests pass (including the original 28), and Nuxt builds. Local replay, Parquet export and original tests are preserved. No AWS mutations or GitHub Actions were introduced by this sync.
+The synthetic proxy canary passed all three query phases and exact evidence
+comparison. Independent observation and final readback confirmed inactivity.
+Shared proxy functions and schedules remain disabled. This does not claim
+continuous ingestion, production throughput, OpenSearch or large-scale backfill.
 
-OpenSearch, MCP, distributed probes and large-volume ingestion remain outside the deployed scope. The reported 56 observations are not a Big Data benchmark. Terraform remains an unused partial scaffold; deploy/ contains operational update scripts, not full fresh-account IaC.
+Historical phase reports below this directory describe their own observation
+times and may contain superseded blockers. GitHub publication excludes private
+receipts and local-only history. No GitHub Actions are used.

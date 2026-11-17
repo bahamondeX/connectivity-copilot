@@ -1,4 +1,5 @@
 """Recalculate cached-evidence freshness at serving time, not at collection time."""
+
 from datetime import datetime, timezone
 
 
@@ -18,8 +19,12 @@ def mark_freshness(data, name, now=None):
     now = now or datetime.now(timezone.utc)
     age = age_seconds(data.get("generated_at"), now)
     budget = 1200 if name == "agent" else 900
-    data["freshness"] = {"served_at": now.isoformat(), "cache_age_seconds": age,
-                         "stale": age is None or age > budget, "threshold_seconds": budget}
+    data["freshness"] = {
+        "served_at": now.isoformat(),
+        "cache_age_seconds": age,
+        "stale": age is None or age > budget,
+        "threshold_seconds": budget,
+    }
     for fact in data.get("facts", []):
         observed_age = age_seconds(fact.get("latest"), now)
         fact["stale"] = observed_age is None or observed_age > 900

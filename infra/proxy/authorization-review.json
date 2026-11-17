@@ -1,0 +1,212 @@
+{
+  "source": "https://servicereference.us-east-1.amazonaws.com/v1/<service>/<service>.json",
+  "account": "414135856271",
+  "region": "us-east-1",
+  "verified_actions": {
+    "athena:GetQueryExecution": {
+      "resources": [
+        "workgroup"
+      ],
+      "reference_version": "v1.5"
+    },
+    "athena:GetQueryResults": {
+      "resources": [
+        "workgroup"
+      ],
+      "reference_version": "v1.5"
+    },
+    "athena:GetWorkGroup": {
+      "resources": [
+        "workgroup"
+      ],
+      "reference_version": "v1.5"
+    },
+    "athena:StartQueryExecution": {
+      "resources": [
+        "workgroup"
+      ],
+      "reference_version": "v1.5"
+    },
+    "athena:StopQueryExecution": {
+      "resources": [
+        "workgroup"
+      ],
+      "reference_version": "v1.5"
+    },
+    "dynamodb:ConditionCheckItem": {
+      "resources": [
+        "table"
+      ],
+      "reference_version": "v1.5"
+    },
+    "dynamodb:DeleteItem": {
+      "resources": [
+        "table"
+      ],
+      "reference_version": "v1.5"
+    },
+    "dynamodb:GetItem": {
+      "resources": [
+        "table"
+      ],
+      "reference_version": "v1.5"
+    },
+    "dynamodb:PutItem": {
+      "resources": [
+        "table"
+      ],
+      "reference_version": "v1.5"
+    },
+    "dynamodb:Query": {
+      "resources": [
+        "index",
+        "table"
+      ],
+      "reference_version": "v1.5"
+    },
+    "dynamodb:UpdateItem": {
+      "resources": [
+        "table"
+      ],
+      "reference_version": "v1.5"
+    },
+    "glue:GetDatabase": {
+      "resources": [
+        "catalog",
+        "database",
+        "rootcatalog"
+      ],
+      "reference_version": "v1.5"
+    },
+    "glue:GetPartitions": {
+      "resources": [
+        "catalog",
+        "database",
+        "rootcatalog",
+        "table"
+      ],
+      "reference_version": "v1.5"
+    },
+    "glue:GetTable": {
+      "resources": [
+        "catalog",
+        "database",
+        "rootcatalog",
+        "table"
+      ],
+      "reference_version": "v1.5"
+    },
+    "glue:UpdateTable": {
+      "resources": [
+        "catalog",
+        "database",
+        "rootcatalog",
+        "table"
+      ],
+      "reference_version": "v1.5"
+    },
+    "logs:CreateLogStream": {
+      "resources": [
+        "log-stream"
+      ],
+      "reference_version": "v1.5"
+    },
+    "logs:PutLogEvents": {
+      "resources": [
+        "log-stream"
+      ],
+      "reference_version": "v1.5"
+    },
+    "s3:AbortMultipartUpload": {
+      "resources": [
+        "accesspointobject",
+        "object"
+      ],
+      "reference_version": "v1.5"
+    },
+    "s3:DeleteObject": {
+      "resources": [
+        "accesspointobject",
+        "object"
+      ],
+      "reference_version": "v1.5"
+    },
+    "s3:DeleteObjectVersion": {
+      "resources": [
+        "accesspointobject",
+        "object"
+      ],
+      "reference_version": "v1.5"
+    },
+    "s3:GetBucketLocation": {
+      "resources": [
+        "accesspoint",
+        "bucket"
+      ],
+      "reference_version": "v1.5"
+    },
+    "s3:GetObject": {
+      "resources": [
+        "accesspointobject",
+        "object"
+      ],
+      "reference_version": "v1.5"
+    },
+    "s3:GetObjectVersion": {
+      "resources": [
+        "accesspointobject",
+        "object"
+      ],
+      "reference_version": "v1.5"
+    },
+    "s3:ListBucket": {
+      "resources": [
+        "accesspoint",
+        "bucket"
+      ],
+      "reference_version": "v1.5"
+    },
+    "s3:ListBucketVersions": {
+      "resources": [
+        "accesspoint",
+        "bucket"
+      ],
+      "reference_version": "v1.5"
+    },
+    "s3:PutObject": {
+      "resources": [
+        "accesspointobject",
+        "object"
+      ],
+      "reference_version": "v1.5"
+    },
+    "sqs:DeleteMessage": {
+      "resources": [
+        "queue"
+      ],
+      "reference_version": "v1.5"
+    },
+    "sqs:GetQueueAttributes": {
+      "resources": [
+        "queue"
+      ],
+      "reference_version": "v1.5"
+    },
+    "sqs:ReceiveMessage": {
+      "resources": [
+        "queue"
+      ],
+      "reference_version": "v1.5"
+    },
+    "sqs:SendMessage": {
+      "resources": [
+        "queue"
+      ],
+      "reference_version": "v1.5"
+    }
+  },
+  "template_bytes": 30958,
+  "baseline_sha256": "056e29899b022a07ac604a38fbb130de57bbcd764cc17e13572cbce88132c482",
+  "applied": false,
+  "placeholder_artifact": true
+}

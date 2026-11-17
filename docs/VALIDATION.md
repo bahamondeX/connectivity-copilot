@@ -1,30 +1,14 @@
-# Validation performed in the development workspace
+# Validation — Phase 1, 2026-11-16
 
-- Python 3.12; 17 pytest tests passed.
-- Nuxt 3.21.11 production build passed (Node 24.22.1).
-- Replay insertion: first run 8 rows, repeat 0 rows, total remains 8.
-- Parquet export: 8 rows, 4,830 bytes, zstd, UTC timestamp schema verified.
-- Read-only RIPEstat query returned status=ok for 193.0.0.0/21 at
-  2026-11-16T04:57:59.636736+00:00. This is public routing context, unrelated to the fixture target.
-  Capture stored locally in ignored data/public/ripe-prefix.json; no customer data committed.
-- No production target was probed. HTTP probe tested with controlled mocks; no live probe verified.
-- No AWS resources created, no Bedrock calls, no GitHub Actions.
-- Terraform CLI and Docker are unavailable here; Terraform provider validation, container build
-  and deployed Lambda/AgentCore contract testing remain pending.
+The current results supersede earlier local-only validation notes. See [PHASE_1.md](PHASE_1.md) and [exact receipts](evidence/README.md).
 
-Tests cover URL allowlist and credential/port/query restrictions, private/mixed DNS rejection,
-IP pinning without redirect/TLS bypass, timeout outcomes, idempotency, Parquet schema/counts,
-replay/live separation, stale evidence, API bounds, fixed Athena query bounds, stable S3 raw keys,
-bounded OpenSearch lexical search and LangChain tool input limits.
-- Integrated HTTP smoke check passed with API + production Nuxt SSR in the same isolated
-  network environment: 8 replay samples, stale labels and independent real RIPE context rendered.
-  Long-running commands have isolated networks here; the test launched both servers together
-  and stopped them afterward. No browser interaction/accessibility audit has been performed.
+- make ci: Ruff and format passed; mypy passed across 28 source files; 83 pytest tests passed.
+- Actual pre-push pre-commit invocation passed. Hooks are bypassable convenience checks; deployment independently gates on CI.
+- Nuxt production build passed locally and on Vercel; public custom-domain browser rendering verified separate first-hop/follow groups and closed-window Athena identity.
+- CloudFormation IMPORT adopted eight existing resources; drift IN_SYNC, zero drifted. Full make deploy exited 0 after tested Scheduler and telemetry-marker fixes. Both schedules enabled afterwards.
+- Live collection added four rows, Athena MERGE succeeded, AgentCore DEFAULT6 READY analyzed the same read query/window with 158 rows in the final deployment verification. Exact numbers are point-in-time, not current totals.
+- IAM forbidden reads actually returned AccessDenied under tool and collector roles; forbidden GetObject/PutObject simulated as denied. Temporary test functions were deleted. No forbidden writes were attempted.
+- Every packaged application source file and artifact hash matched local source. Repeated builds produced the same ZIP hashes.
+- Versioned SSE-KMS source bundle downloaded, SHA256 checked, cloned in an isolated generated directory and passed git fsck. This tests source recovery, not restoration of customer lake data.
 
-## Timing correction
-- 21 tests passed after adding end_to_end_ms; Nuxt production build passed.
-- Controlled clock: 25 ms DNS + 200 ms curl + 25 ms process overhead yields
-  total_ms=200 and end_to_end_ms=250. Covered HTTP 200 and 503.
-- Timeout keeps completed durations null; old rows remain null for the new metric.
-- Parquet round-trip verifies nullable new field; diagnosis reports its sample count.
-- No production probe or cloud operation was executed.
+No claim of multiuser isolation, numeric LLM verifier, active pentest, broad availability, large-volume throughput or actual attributed billing is made. Those checks belong to later authorized phases. The proxy repository was untouched.
