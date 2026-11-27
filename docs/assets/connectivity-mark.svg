@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Connectivity Copilot</title>
+  <rect width="128" height="128" rx="30" fill="#123830"/>
+  <path d="M31 84h14l17-36 21 15 14-23" fill="none" stroke="#A8E9B4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="31" cy="84" r="8" fill="#E6F6CE"/>
+  <circle cx="97" cy="40" r="8" fill="#E6F6CE"/>
+</svg>

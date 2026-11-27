@@ -1,63 +1,37 @@
+![Connectivity Copilot · Observabilidad con evidencia](docs/assets/connectivity-cover.svg)
+
 # Connectivity Copilot
 
-A private AWS application that collects bounded HTTPS observations, stores tenant-scoped data in Iceberg and explains a shared Athena evidence window with LangGraph and Bedrock on AgentCore.
+[English](README.en.md) · [Abrir Connectivity](https://connectivity.oscarbahamonde.com) · [Ficha ES](docs/Connectivity-Copilot-ES.pdf) · [Brief EN](docs/Connectivity-Copilot-EN.pdf)
 
-**Application:** https://connectivity.oscarbahamonde.com · **Current state:** [Verified canary and production release](docs/PRODUCTION_CANARY_UI_RELEASE.md) · **Evidence:** [private receipt policy](docs/evidence/README.md) · **Operations:** [runbook](docs/RUNBOOK.md).
+Connectivity Copilot organiza observaciones sintéticas de una URL HTTPS para ayudarte a investigar un síntoma sin confundir una señal parcial con una causa confirmada. El espacio privado agrupa mediciones y evidencia por cuenta, y sus informes asistidos por IA remiten a la evidencia cuando está disponible.
+
+### Qué puedes evaluar
+
+- **Ruta HTTPS.** Compara observaciones de sondas y revisa su alcance, ventana y origen. Una redirección de primer salto no prueba el destino ni un flujo de usuario.
+- **Evidencia de navegador.** Lighthouse describe una corrida de laboratorio cuando está disponible, no experiencia de usuarios reales.
+- **Diagnóstico con trazabilidad.** La arquitectura asocia los informes con la consulta de origen. Sin evidencia de servidor no se atribuye un problema al servidor.
+
+**Disponible:** aplicación en producción y espacio privado. **En validación:** nueva navegación del panel de diagnóstico y aceptación de todas las vistas con una sesión real. Las capturas de candidatos no acreditan funcionalidad publicada. La telemetría continua del proxy no es parte del canary histórico publicado.
+
+### Cómo funciona
 
 ```mermaid
 flowchart LR
-  C[Cognito confirmed-email login] --> B[Nuxt private BFF]
-  B --> F[JWT-protected FastAPI Lambda]
-  F --> D[DynamoDB users and hosts]
-  E[EventBridge every 5 minutes] --> J[Dispatcher and SQS jobs]
-  D --> J
-  J --> L[Bounded passive HTTPS worker]
-  L --> A[Athena MERGE and scoped SELECT]
-  A <--> I[S3 Iceberg and Glue]
-  A --> S[Immutable tenant evidence]
-  S --> F
-  J --> K[KMS-signed tenant context]
-  K --> G[AgentCore LangGraph Bedrock]
-  G --> T[Read-only tenant Lambda tool]
-  T --> S
-  G --> F
+  H[Dominio autorizado] --> P[Sondas HTTPS]
+  P --> S[S3 y tablas Iceberg]
+  S --> A[Athena: evidencia por cuenta]
+  A --> W[Panel privado Nuxt]
+  A --> G[LangGraph y Bedrock en AgentCore]
+  G --> W
 ```
 
-The current production landing and Cognito registration entrypoints are deployed.
-Native email/password and Google redirect paths are verified; a fresh account's
-email confirmation and complete Google exchange remain untested. Google keeps
-its existing test-audience restriction. Tenant data routes require authentication.
+El acceso requiere autenticación, y el alcance de la medición depende de la verificación de propiedad. No es un escáner de vulnerabilidades y no aplica cambios automáticos.
 
-A namespace-isolated synthetic proxy canary completed three Athena phases and
-verified its exact evidence row. Its dedicated functions and schedules are now
-inactive with independent restoration proof. The shared proxy ingress, consumer,
-dispatcher and purge remain disabled: this is not continuous proxy activation.
-See the release report for retained resources, costs and historical attempts.
+### Ingeniería y operación
 
-First-hop HTTP 302 does not confirm its destination or an application journey. Unverified hosts receive one passive request; real ownership proof is required for bounded same-host redirects. Refresh reads cached data. No active scanning or automatic remediation is implemented. Current volume is small; OpenSearch and large historical backfill remain outside this release; the read-only MCP implementation is covered by its separate documentation.
+- [Arquitectura](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Decisiones y límites](docs/DECISIONS.md)
+- [Canary y registro del release](docs/PRODUCTION_CANARY_UI_RELEASE.md) · [Auditoría](docs/AUDIT.md) · [Política de evidencias privadas](docs/evidence/README.md)
+- [Referencia de desarrollo y publicación](docs/DEVELOPMENT.md)
 
-## Local quality and safe releases
-
-Python 3.12, Node 22+, npm 11.20.0 and uv. No GitHub Actions or GitHub connection is required.
-
-```sh
-make setup
-make hooks
-make ci
-make frontend
-# Requires a temporary session in the documented project account and a clean commit:
-make backup
-```
-
-The historical `make deploy` path is guarded and refuses to run after tenant cutover. Staging commands also refuse active cutover. The one-time cutover script refuses an already activated migration. Future production changes require a reviewed diff that preserves private routes, data resources and source-artifact matching; do not run old scheduler-enabling scripts. The current report records exact resources, versions, rollback limits and pending approvals. Do not upload full local Git bundles without a reachable-history secret review. This publication uses a reviewed source snapshot based on the remote branch, excluding private receipts and local-only history. GitHub synchronization is manual.
-
-The legacy offline Python CLI can ingest labeled synthetic fixtures and export Parquet:
-
-```sh
-.venv/bin/python -m copilot.cli replay fixtures/replay.json
-.venv/bin/python -m copilot.cli export data/measurements.parquet
-```
-
-The old SQLite REST interface does not implement the cloud `/overview` contract used by this frontend. No live AWS/model calls are made by those CLI replay commands. Private measurements and credentials must remain untracked.
-
-[Architecture](docs/ARCHITECTURE.md) · [Audit](docs/AUDIT.md) · [Decisions and limitations](docs/DECISIONS.md) · [Verified receipts](docs/evidence/README.md).
+El código fuente de este repositorio es privado. La aplicación y la ficha se pueden compartir por separado.

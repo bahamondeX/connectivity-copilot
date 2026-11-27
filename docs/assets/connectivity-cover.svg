@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520">
+<title>Connectivity Copilot — Evidence-first observability</title>
+<defs><radialGradient id="g" cx="90%" cy="25%" r="92%"><stop stop-color="#205444"/><stop offset="1" stop-color="#102e29"/></radialGradient><pattern id="grid" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" stroke="#98c7b4" stroke-opacity=".16" fill="none"/></pattern></defs>
+<rect width="1280" height="520" rx="36" fill="url(#g)"/>
+<rect x="766" width="514" height="520" rx="36" fill="url(#grid)"/>
+<g stroke="#a8e9b4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M765 360h104l55-125 63 44 75-103h126" stroke-width="4"/>
+  <path d="M765 407h145l54-73 62 32 69-51h93" stroke-width="2" opacity=".5"/>
+  <path d="M765 300h61l39-68 42 27" stroke-width="2" opacity=".4"/>
+  <circle cx="924" cy="235" r="8" fill="#123830" stroke-width="4"/>
+  <circle cx="1062" cy="176" r="12" fill="#a8e9b4" stroke-width="4"/>
+</g>
+<svg x="82" y="81" width="77" height="77" viewBox="0 0 128 128">
+  <title>Connectivity Copilot</title>
+  <rect width="128" height="128" rx="30" fill="#123830"/>
+  <path d="M31 84h14l17-36 21 15 14-23" fill="none" stroke="#A8E9B4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="31" cy="84" r="8" fill="#E6F6CE"/>
+  <circle cx="97" cy="40" r="8" fill="#E6F6CE"/>
+</svg>
+
+<g font-family="Arial, sans-serif">
+  <text x="179" y="129" font-size="22" letter-spacing="2" fill="#b4decc">CONNECTIVITY / COPILOT</text>
+  <text x="82" y="244" font-size="74" font-weight="700" letter-spacing="-3" fill="#f4faf6">See what the</text>
+  <text x="82" y="326" font-size="74" font-weight="700" letter-spacing="-3" fill="#a8e9b4">network saw.</text>
+  <text x="86" y="394" font-size="24" fill="#d0e9dc">HTTPS observations · Tenant-scoped evidence · AI-assisted reports</text>
+</g></svg>
